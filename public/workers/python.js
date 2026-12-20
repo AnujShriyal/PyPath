@@ -1,5 +1,7 @@
-importScripts('./node_modules/pyodide/pyodide.js')
-const ready = loadPyodide({indexURL:'/node_modules/pyodide/'})
+importScripts('../pyodide/pyodide.js')
+const ready = loadPyodide({
+  indexURL: new URL('../pyodide/', self.location.href).href,
+})
 const script = `
 import ast, traceback, io, contextlib, json, tokenize
 class Output(io.StringIO):
@@ -45,11 +47,13 @@ def run(code, rule):
         return dict(error=(f"Line {line} · " if line else "") + "".join(traceback.format_exception_only(type(e), e)))
 json.dumps(run(source, rule))
 `
-onmessage = async ({data})=>{
+onmessage = async ({ data }) => {
   try {
     const py = await ready
-    py.globals.set('source',data.code)
-    py.globals.set('rule',data.rule || '')
+    py.globals.set('source', data.code)
+    py.globals.set('rule', data.rule || '')
     postMessage(JSON.parse(py.runPython(script)))
-  } catch(err){postMessage({error:String(err)})}
+  } catch (err) {
+    postMessage({ error: String(err) })
+  }
 }

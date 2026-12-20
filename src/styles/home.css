@@ -1,0 +1,303 @@
+.home {
+  width: 100%;
+}
+.welcome {
+  background: #ece8ff url(/images/scene.svg) right bottom/auto 100% no-repeat;
+  padding: 38px 42px;
+  border-radius: 24px;
+}
+.welcome h1 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  max-width: 62%;
+  letter-spacing: -2px;
+}
+.welcome p {
+  max-width: 51%;
+  font-size: 17px;
+  margin: 14px 0 22px;
+}
+.home .title {
+  margin: 34px 0 18px;
+}
+.home h2 {
+  font-size: 25px;
+  letter-spacing: -0.9px;
+}
+.home .title span,
+.meta,
+small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.path,
+#catalog details {
+  background: white;
+  border-radius: 17px;
+  border: 1px solid var(--line);
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+.path {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+  --accent: #7549e6;
+  --pale: #eee9ff;
+}
+.path:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+.path:nth-child(2) {
+  --accent: #168469;
+  --pale: #ddf7ed;
+}
+.path:nth-child(3) {
+  --accent: #2c70c0;
+  --pale: #e4f0ff;
+}
+.badge,
+.meta,
+.meta b,
+.library label,
+#catalog a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.badge {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 13px;
+  gap: 12px;
+}
+.badge span {
+  color: var(--accent);
+  background: var(--pale);
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+}
+.badge svg {
+  width: 24px;
+  height: 24px;
+}
+h3 {
+  font-size: 21px;
+  margin: 19px 0 0;
+  letter-spacing: -0.75px;
+}
+.path p {
+  font-size: 15px;
+  flex: 1;
+  margin-bottom: 24px;
+}
+.meta svg {
+  width: 16px;
+}
+.meta b {
+  color: var(--accent);
+  margin-left: auto;
+}
+.path progress {
+  height: 5px;
+  margin-top: 14px;
+}
+.path progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.library label {
+  margin: 0;
+  position: relative;
+}
+.library svg {
+  position: absolute;
+  left: 13px;
+  color: var(--muted);
+}
+.library input {
+  margin: 0;
+  padding: 10px 12px 10px 41px;
+  font-size: 14px;
+  width: 276px;
+  border-radius: 12px;
+}
+#catalog details {
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+summary {
+  cursor: pointer;
+  padding: 18px 22px;
+  font-weight: 650;
+}
+small {
+  margin-left: auto;
+  font-weight: 450;
+}
+summary small {
+  float: right;
+}
+#catalog a {
+  border-top: 1px solid var(--line);
+  padding: 13px 23px;
+  font-size: 15px;
+  font-weight: 550;
+}
+#catalog a:hover,
+summary:hover {
+  color: var(--purple);
+  background: #faf8ff;
+}
+#catalog a span {
+  width: 30px;
+  color: var(--purple);
+  font: 13px Mono;
+}
+.advanced .source {
+  height: clamp(220px, 36vh, 460px);
+}
+.advanced .hero h1 {
+  font-size: clamp(27px, 2.8vw, 37px);
+}
+.guide {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+#tip summary {
+  padding: 12px 0 0;
+}
+#tip pre {
+  background: #202132;
+  color: white;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+}
+#tip {
+  white-space: normal;
+}
+aside h2 {
+  line-height: 1.2;
+}
+@media (max-width: 1100px) {
+  .welcome {
+    background-size: 50% auto;
+    padding: 32px;
+  }
+  .cards {
+    gap: 12px;
+  }
+  .path {
+    padding: 18px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .path {
+    padding: 20px;
+  }
+  .path p {
+    margin-bottom: 16px;
+  }
+  .user span {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    height: 50px;
+    gap: 0;
+  }
+  nav button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .user span {
+    display: flex;
+  }
+  .welcome {
+    padding: 24px 18px;
+    background-size: 54% auto;
+  }
+  .welcome h1 {
+    max-width: 100%;
+    letter-spacing: -1.3px;
+  }
+  .welcome p {
+    max-width: 100%;
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+  .home .title {
+    align-items: start;
+    flex-direction: column;
+    gap: 9px;
+    margin: 24px 0 14px;
+  }
+  .library label,
+  .library input {
+    width: 100%;
+  }
+  #catalog a small,
+  nav svg {
+    display: none;
+  }
+  #catalog summary {
+    padding: 16px 10px;
+    font-size: 14px;
+  }
+  #catalog summary small {
+    font-size: 12px;
+  }
+  .advanced .hero h1 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 390px) {
+  .welcome {
+    background-size: 47% auto;
+  }
+  .welcome p {
+    margin-bottom: 16px;
+  }
+  .welcome button {
+    padding: 10px;
+  }
+}
+
+nav {
+  gap: clamp(14px, 2vw, 30px);
+}
+.earned {
+  color: var(--purple);
+  font-weight: 700;
+}

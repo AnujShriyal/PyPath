@@ -1,0 +1,151 @@
+import { useState } from 'react'
+import {
+  BookOpen,
+  PencilLine,
+  ListPlus,
+  List,
+  ChevronDown,
+  Clock3,
+  ArrowRight,
+} from 'lucide-react'
+import { nextLesson, number, trackFor } from '../data/curriculum'
+import { badges, saveSolution, xp } from '../utils/progress'
+import CourseSidebar from '../components/CourseSidebar'
+import Editor from '../components/Editor'
+import Dialog from '../components/Dialog'
+import FormattedText from '../components/FormattedText'
+
+function Instructions({ lesson, useStarter }) {
+  const { idea, example, result, why, task, scaffold, expected } = lesson
+  const lines = scaffold.split('\n')
+  return (
+    <>
+      <div className="intro">
+        <h2>
+          <BookOpen />
+          How it works
+        </h2>
+        <FormattedText>{idea}</FormattedText>
+        <div className="demo">
+          <div>
+            <strong>Example</strong>
+            <pre>{example}</pre>
+          </div>
+          <div>
+            <strong>Output</strong>
+            <pre>{result}</pre>
+          </div>
+        </div>
+        <FormattedText>{why}</FormattedText>
+      </div>
+      <div className="practice">
+        <h2>
+          <PencilLine />
+          Your turn
+        </h2>
+        <FormattedText>{task}</FormattedText>
+        {scaffold && (
+          <>
+            <p>
+              Define{' '}
+              <code>{lines.find((line) => line.startsWith('def solve('))}</code>{' '}
+              and return the answer inside the function. Test it with this line
+              outside the function.
+            </p>
+            <pre>{lines.at(-1)}</pre>
+          </>
+        )}
+        <div className="expected">
+          <b>Expected output</b>
+          <pre>{expected}</pre>
+        </div>
+        {scaffold && (
+          <button id="scaffold" onClick={useStarter}>
+            <ListPlus />
+            Use starter code
+          </button>
+        )}
+      </div>
+    </>
+  )
+}
+
+export default function Learn({ lesson, data, setData }) {
+  const { id, title } = lesson
+  const [expanded, setExpanded] = useState(false)
+  const [summary, setSummary] = useState(null)
+  function finish(code, output, advance) {
+    const updated = code === null ? data : saveSolution(data, id, code, output)
+    setData(updated)
+    if (!advance) return
+    const before = badges(data)
+    const unlocked = badges(updated)
+      .filter((a, i) => a.won && !before[i].won)
+      .map((a) => a.title)
+    setSummary({
+      fresh: !data.notes[id],
+      unlocked,
+      target: nextLesson(updated.notes, id + 1),
+    })
+  }
+  return (
+    <>
+      <CourseSidebar
+        track={trackFor(id)}
+        current={id}
+        notes={data.notes}
+        expanded={expanded}
+      />
+      <article className={lesson.scaffold ? 'advanced' : ''}>
+        <button
+          id="course"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          <List />
+          Course lessons <ChevronDown />
+        </button>
+        <div className="hero">
+          <div>
+            <strong>Lesson {number(id)}</strong>
+            <Clock3 />
+            {id < 5 ? 5 : id < 15 ? 8 : 12} min
+          </div>
+          <h1>{title}</h1>
+        </div>
+        <Editor data={data} setData={setData} lesson={lesson} onFinish={finish}>
+          {(useStarter) => (
+            <Instructions lesson={lesson} useStarter={useStarter} />
+          )}
+        </Editor>
+      </article>
+      {summary && (
+        <Dialog onClose={() => setSummary(null)}>
+          <img src="./images/duck.svg" width="66" alt="" />
+          <h2>
+            {summary.target == null ? 'Course complete!' : 'Lesson complete!'}
+          </h2>
+          {summary.fresh && (
+            <p className="earned">+10 XP · {xp(data)} XP total</p>
+          )}
+          {summary.unlocked.length > 0 && (
+            <p>Unlocked {summary.unlocked.join(', ')}</p>
+          )}
+          <p>Your code, output and key takeaway are saved in My Notes.</p>
+          <button
+            className="primary"
+            onClick={() =>
+              (location.hash =
+                summary.target == null
+                  ? '/notes'
+                  : '/learn/' + (summary.target + 1))
+            }
+          >
+            {summary.target == null ? 'Review notes' : 'Next lesson'}{' '}
+            <ArrowRight />
+          </button>
+        </Dialog>
+      )}
+    </>
+  )
+}

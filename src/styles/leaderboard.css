@@ -1,0 +1,268 @@
+.league {
+  width: 100%;
+}
+.leagueHead,
+.level div,
+.award,
+.tabs,
+.boardInfo,
+.joinBox,
+.rankRow,
+.rankLabels {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.leagueHead,
+.boardInfo,
+.joinBox {
+  justify-content: space-between;
+}
+.leagueHead {
+  margin: 6px 0 28px;
+}
+.leagueGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 344px;
+  gap: 24px;
+  align-items: start;
+}
+.standings,
+.awards,
+.level {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+}
+.level {
+  background: #ede8ff;
+  border-color: #e2daff;
+  color: #6045a5;
+  font-size: 14px;
+}
+.level div {
+  font-size: 20px;
+  font-weight: 750;
+  color: #5131b5;
+}
+.level svg {
+  fill: #8456f6;
+  color: #8456f6;
+}
+.level b,
+.rankRow b:last-child,
+.rankLabels span:last-child {
+  margin-left: auto;
+}
+.level progress {
+  margin: 16px 0 10px;
+}
+.level progress::-webkit-progress-bar {
+  background: #dcd3f8;
+}
+.awards {
+  margin-top: 18px;
+}
+.award {
+  margin-top: 22px;
+  font-size: 15px;
+}
+.award span,
+.rankRow span,
+.noRanks > svg {
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #f1f1f6;
+  color: #858597;
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+.award small {
+  display: block;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.won span {
+  color: #c57a05;
+  background: #fff0d3;
+}
+.won > svg {
+  color: #219977;
+  margin-left: auto;
+}
+.tabs {
+  background: #f3f2f8;
+  border-radius: 12px;
+  padding: 5px;
+  gap: 0;
+}
+.tabs button {
+  flex: 1;
+  justify-content: center;
+  border-radius: 9px;
+  color: #65637a;
+  padding: 10px 0;
+}
+.tabs [aria-pressed='true'] {
+  background: white;
+  color: var(--purple);
+  box-shadow: 0 1px 6px #15133612;
+}
+.boardInfo,
+.joinBox,
+.rankLabels {
+  font-size: 14px;
+  color: var(--muted);
+}
+.boardInfo {
+  padding: 18px 4px;
+}
+.joinBox {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 18px;
+}
+.joinBox button {
+  flex: none;
+  color: var(--purple);
+}
+.joinBox .primary {
+  color: white;
+}
+.rankLabels,
+.rankRow {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.rankLabels span:first-child,
+.rankRow b:first-child {
+  width: 40px;
+  flex: none;
+  text-align: center;
+}
+.rankRow strong {
+  overflow-wrap: anywhere;
+}
+.rankRow b:last-child {
+  white-space: nowrap;
+}
+.rankRow span {
+  border-radius: 50%;
+  background: #ebe7ff;
+  color: #6544cd;
+  font-weight: 700;
+  width: 35px;
+  height: 35px;
+}
+.mine {
+  background: #f5f2ff;
+  color: #5b37be;
+  border-radius: 10px;
+}
+.noRanks {
+  text-align: center;
+  padding: 40px 0;
+}
+.noRanks h2 {
+  justify-content: center;
+}
+.noRanks > svg {
+  width: 68px;
+  height: 68px;
+  padding: 16px;
+  background: #fff0d3;
+  color: #d58a0e;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+}
+#refresh {
+  padding: 5px;
+}
+@media (max-width: 1060px) {
+  .user span {
+    display: none;
+  }
+  nav button {
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 950px) {
+  nav svg {
+    display: none;
+  }
+  .leagueGrid {
+    grid-template-columns: 1fr;
+  }
+  .leagueHead {
+    margin-top: 0;
+  }
+  .side {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .awards {
+    margin: 0;
+  }
+}
+@media (max-width: 800px) {
+  .bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 46px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .user span {
+    display: flex;
+  }
+}
+@media (max-width: 620px) {
+  .leagueHead,
+  .joinBox {
+    align-items: start;
+    flex-direction: column;
+  }
+  .leagueHead .primary {
+    display: none;
+  }
+  .side {
+    display: block;
+  }
+  .awards {
+    margin-top: 14px;
+  }
+  .standings,
+  .level,
+  .awards {
+    padding: 15px;
+  }
+  .rankRow,
+  .rankLabels {
+    padding: 12px 0;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .rankRow span {
+    display: none;
+  }
+  nav button {
+    font-size: clamp(10px, 3.05vw, 14px);
+  }
+  .tabs button {
+    font-size: 14px;
+  }
+  .user span {
+    font-size: 12px;
+  }
+}

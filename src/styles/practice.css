@@ -1,0 +1,85 @@
+.demo,
+.practice {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  overflow: hidden;
+}
+.demo > div {
+  padding: 16px 19px;
+  min-width: 0;
+}
+.demo > div + div {
+  background: #f1f8f5;
+  border-left: 1px solid #e2eee6;
+  color: #245a48;
+}
+.demo strong,
+.expected b {
+  display: block;
+  font-size: 13px;
+  color: var(--purple);
+  margin-bottom: 7px;
+}
+.demo > div + div strong {
+  color: #227157;
+}
+.demo pre,
+.practice pre {
+  white-space: pre;
+  overflow: auto;
+  line-height: 1.6;
+}
+.practice {
+  padding: 20px 22px;
+}
+.practice h2 svg,
+.practice button {
+  color: var(--purple);
+}
+.practice > pre {
+  margin-top: 9px;
+  background: #f6f5fb;
+  padding: 10px;
+  border-radius: 8px;
+}
+.expected {
+  margin-top: 14px;
+  border-left: 3px solid #cbbdff;
+  padding-left: 14px;
+}
+.practice button {
+  margin-top: 15px;
+  font-size: 14px;
+}
+#code::placeholder {
+  color: #9297b4;
+  opacity: 1;
+}
+#tip pre {
+  white-space: pre;
+  overflow: auto;
+}
+@media (max-width: 650px) {
+  .demo {
+    display: block;
+  }
+  .demo > div + div {
+    border: 0;
+  }
+  .practice {
+    padding: 16px;
+  }
+  .demo > div {
+    padding: 13px;
+  }
+  .demo pre,
+  .practice pre {
+    font-size: 13px;
+  }
+}

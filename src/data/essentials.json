@@ -1,0 +1,152 @@
+{
+  "title": "Python Essentials",
+  "level": "Intermediate",
+  "symbol": "braces",
+  "description": "Work with collections, handle errors and build reusable Python classes.",
+  "units": [
+    {
+      "title": "Collections",
+      "symbol": "layers",
+      "lessons": [
+        {
+          "id": 17,
+          "title": "Dictionaries",
+          "idea": "A dictionary maps unique keys to values. The |get(key, default)| method returns a fallback when a key is missing.",
+          "example": "def solve(key):\n    ages = {\"Jo\": 12}\n    return ages.get(key, -1)\n\nprint(solve(\"Lee\"))",
+          "result": "-1",
+          "why": "Define a function named solve with one parameter. Here Lee is missing, so get returns the fallback. For your own lookup, store apple at 4 and pear at 3.",
+          "task": "Look up the price of a fruit. Return 0 for unknown fruits.",
+          "scaffold": "def solve(fruit):\n    prices = {\"apple\": 4, \"pear\": 3}\n    return ___\n\nprint(solve(\"apple\"))",
+          "expected": "4",
+          "hint": "Call get on prices with fruit and a default of 0.",
+          "solution": "def solve(fruit):\n    prices = {\"apple\": 4, \"pear\": 3}\n    return prices.get(fruit, 0)\n\nprint(solve(\"apple\"))",
+          "rule": "cases:[[\"apple\",4],[\"pear\",3],[\"lime\",0]]"
+        },
+        {
+          "id": 18,
+          "title": "Sets",
+          "idea": "A set stores each distinct value once. Converting a list to a set removes duplicates without preserving positions.",
+          "example": "tags = [\"a\", \"a\", \"b\"]\nprint(len(set(tags)))",
+          "result": "2",
+          "why": "The set contains a and b. First remove repeats, then count the remaining items.",
+          "task": "Count the unique entries in a list.",
+          "scaffold": "def solve(items):\n    unique = ___\n    return len(unique)\n\nprint(solve([1,1,4]))",
+          "expected": "2",
+          "hint": "Use set() with the list as its argument.",
+          "solution": "def solve(items):\n    unique = set(items)\n    return len(unique)\n\nprint(solve([1,1,4]))",
+          "rule": "cases:[[[1,1,4],2],[[],0],[[2,2,2],1]]"
+        },
+        {
+          "id": 19,
+          "title": "Tuples",
+          "idea": "A tuple groups values in fixed positions. Unpacking assigns each value to a matching name in one step.",
+          "example": "pair = (8, 2)\na, b = pair\nprint(a + b)",
+          "result": "10",
+          "why": "The first position goes into a and the second into b. You can unpack a two-item list the same way.",
+          "task": "Unpack a point into x and y. Return the difference x minus y.",
+          "scaffold": "def solve(point):\n    x, y = ___\n    return x - y\n\nprint(solve([7,3]))",
+          "expected": "4",
+          "hint": "Convert point into a tuple with tuple(point).",
+          "solution": "def solve(point):\n    x, y = tuple(point)\n    return x - y\n\nprint(solve([7,3]))",
+          "rule": "cases:[[[7,3],4],[[1,4],-3]]"
+        },
+        {
+          "id": 20,
+          "title": "List comprehensions",
+          "idea": "A comprehension builds a new list. In |[n + 1 for n in nums if n > 0]| the condition selects positive values before adding one.",
+          "example": "print([n + 1 for n in [1, 3, 5] if n > 1])",
+          "result": "[4, 6]",
+          "why": "Read the loop first. Keep 3 and 5 because they pass the test, then add one to each. Change both the filter and expression in your version.",
+          "task": "Return the squares of only the even numbers, keeping their order.",
+          "scaffold": "def solve(nums):\n    return [___]\n\nprint(solve([1,2,4]))",
+          "expected": "[4, 16]",
+          "hint": "Use n*n as the expression and check n % 2 == 0.",
+          "solution": "def solve(nums):\n    return [n*n for n in nums if n % 2 == 0]\n\nprint(solve([1,2,4]))",
+          "rule": "cases:[[[1,2,4],\"[4, 16]\"],[[],\"[]\"],[[-2,3,0],\"[4, 0]\"]]"
+        }
+      ]
+    },
+    {
+      "title": "Control & errors",
+      "symbol": "shield-check",
+      "lessons": [
+        {
+          "id": 21,
+          "title": "While loops",
+          "idea": "A |while| loop repeats as long as its condition stays true. Change the value being tested so the loop eventually stops.",
+          "example": "n = 42\nwhile n > 0:\n    print(n)\n    n = n // 10",
+          "result": "42\n4",
+          "why": "Floor division drops the last digit of a positive integer. The sequence ends at zero. Count each pass instead of printing n.",
+          "task": "Count the digits in a positive integer by removing its last digit on every pass.",
+          "scaffold": "def solve(n):\n    count = 0\n    while n > 0:\n        count += 1\n        n = ___\n    return count\n\nprint(solve(365))",
+          "expected": "3",
+          "hint": "Floor division by 10 drops the last digit.",
+          "solution": "def solve(n):\n    count = 0\n    while n > 0:\n        count += 1\n        n = n // 10\n    return count\n\nprint(solve(365))",
+          "rule": "cases:[[365,3],[4,1],[1000,4]]"
+        },
+        {
+          "id": 22,
+          "title": "Handling errors",
+          "idea": "A |try| block runs code that can fail. Catch a specific exception with |except| to recover from that error.",
+          "example": "try:\n    print(int(\"hi\"))\nexcept ValueError:\n    print(\"Invalid\")",
+          "result": "Invalid",
+          "why": "int converts digit strings to integers. Invalid text raises ValueError and transfers control to the except block. Return a number from both paths in your solution.",
+          "task": "Convert text to an integer. Catch ValueError so invalid text returns 0.",
+          "scaffold": "def solve(text):\n    try:\n        return int(text)\n    except ___:\n        return 0\n\nprint(solve(\"oops\"))",
+          "expected": "0",
+          "hint": "Replace the blank with the exception class ValueError.",
+          "solution": "def solve(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\nprint(solve(\"oops\"))",
+          "rule": "cases:[[\"oops\",0],[\"42\",42],[\"-4\",-4]]"
+        },
+        {
+          "id": 23,
+          "title": "Modules",
+          "idea": "A module is a collection of reusable Python definitions. After |import math| you can call functions such as |math.sqrt(9)|.",
+          "example": "import math\nprint(math.floor(4.8))",
+          "result": "4",
+          "why": "The module name comes before the dot. floor rounds down. Use ceil for the opposite direction, including for negative numbers.",
+          "task": "Use math.ceil to round a number up to the nearest integer.",
+          "scaffold": "import math\n\ndef solve(n):\n    return ___\n\nprint(solve(2.1))",
+          "expected": "3",
+          "hint": "Call math.ceil with n.",
+          "solution": "import math\n\ndef solve(n):\n    return math.ceil(n)\n\nprint(solve(2.1))",
+          "rule": "cases:[[2.1,3],[-2.3,-2],[5,5]]"
+        }
+      ]
+    },
+    {
+      "title": "Objects & iterators",
+      "symbol": "box",
+      "lessons": [
+        {
+          "id": 24,
+          "title": "Classes & objects",
+          "idea": "A class describes a type of object. Python calls |__init__| when creating an instance. The name |self| refers to that instance.",
+          "example": "class Bag:\n    def __init__(self, n):\n        self.items = n\n\nb = Bag(2)\nb.items += 1\nprint(b.items)",
+          "result": "3",
+          "why": "Calling Bag(2) runs its initializer with n set to 2. For the exercise, create an Account class with a balance and a deposit method. In solve, create an account with the supplied balance, deposit 5, and return the new balance.",
+          "task": "Store each starting balance on the account so a deposit of 5 updates the correct amount.",
+          "scaffold": "class Account:\n    def __init__(self, start):\n        ___\n\n    def deposit(self, amount):\n        self.balance += amount\n\ndef solve(start):\n    account = Account(start)\n    account.deposit(5)\n    return account.balance\n\nprint(solve(20))",
+          "expected": "25",
+          "hint": "Assign start to self.balance inside __init__.",
+          "solution": "class Account:\n    def __init__(self, start):\n        self.balance = start\n\n    def deposit(self, amount):\n        self.balance += amount\n\ndef solve(start):\n    account = Account(start)\n    account.deposit(5)\n    return account.balance\n\nprint(solve(20))",
+          "rule": "cases:[[20,25],[0,5],[100,105]]"
+        },
+        {
+          "id": 25,
+          "title": "Generators",
+          "idea": "A generator uses |yield| to produce one value at a time. Each request resumes the function where it paused.",
+          "example": "def twice(nums):\n    for n in nums:\n        yield n * 2\n\nprint(list(twice([2, 4])))",
+          "result": "[4, 8]",
+          "why": "list requests values until the generator ends. Write a helper that yields a value only if it passes your condition. Return a list of those values from solve.",
+          "task": "Yield each positive number, then collect those values into a list.",
+          "scaffold": "def positives(nums):\n    for n in nums:\n        if n > 0:\n            ___\n\ndef solve(nums):\n    return list(positives(nums))\n\nprint(solve([-1,2,0,4]))",
+          "expected": "[2, 4]",
+          "hint": "Use yield instead of return so the loop can resume.",
+          "solution": "def positives(nums):\n    for n in nums:\n        if n > 0:\n            yield n\n\ndef solve(nums):\n    return list(positives(nums))\n\nprint(solve([-1,2,0,4]))",
+          "rule": "cases:[[[-1,2,0,4],\"[2, 4]\"],[[],\"[]\"],[[-3],\"[]\"]]"
+        }
+      ]
+    }
+  ]
+}

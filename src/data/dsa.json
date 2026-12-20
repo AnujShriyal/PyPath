@@ -1,0 +1,400 @@
+{
+  "title": "Data Structures & Algorithms",
+  "level": "Intermediate +",
+  "symbol": "network",
+  "description": "Explore DSA in Python, from arrays and Big O to graph traversal and dynamic programming.",
+  "units": [
+    {
+      "title": "Big O & arrays",
+      "symbol": "chart-no-axes-column",
+      "lessons": [
+        {
+          "id": 26,
+          "title": "Time complexity",
+          "idea": "Big O describes how work grows with input size n. Indexing is O(1). One full scan is O(n). Two nested full scans do n × n comparisons, or O(n²).",
+          "example": "pairs = 0\nfor a in range(3):\n    for b in range(3):\n        pairs += 1\nprint(pairs)",
+          "result": "9",
+          "why": "Each of the three outer passes does three inner steps. Generalize that multiplication to n so your function can return the count without running the loops.",
+          "task": "Return the number of comparisons made by two full nested scans of n elements. Use a formula.",
+          "scaffold": "def solve(n):\n    return ___\n\nprint(solve(5))",
+          "expected": "25",
+          "hint": "Multiply the number of outer steps by the number of inner steps.",
+          "solution": "def solve(n):\n    return n * n\n\nprint(solve(5))",
+          "rule": "cases:[[5,25],[0,0],[10,100]]"
+        },
+        {
+          "id": 27,
+          "title": "Linear search",
+          "idea": "Python lists act like dynamic arrays. Read an index in O(1), or scan up to n elements in O(n). |enumerate| gives you both index and value.",
+          "example": "for i, item in enumerate([\"a\", \"b\"]):\n    if item == \"b\":\n        print(i)\n        break",
+          "result": "1",
+          "why": "The index starts at zero. A return inside a function can stop the search immediately, just as break exits this loop. Return the missing marker after the loop.",
+          "task": "Find the first index of 7. Return -1 when it is missing.",
+          "scaffold": "def solve(nums):\n    for i, value in enumerate(nums):\n        if ___:\n            return i\n    return -1\n\nprint(solve([3,7,7]))",
+          "expected": "1",
+          "hint": "Compare value with 7 using ==.",
+          "solution": "def solve(nums):\n    for i, value in enumerate(nums):\n        if value == 7:\n            return i\n    return -1\n\nprint(solve([3,7,7]))",
+          "rule": "cases:[[[3,7,7],1],[[],-1],[[7],0],[[2,1],-1]]"
+        },
+        {
+          "id": 28,
+          "title": "Prefix sums",
+          "idea": "A running sum stores the total through each position. With a leading zero, the sum from index a up to b (exclusive) is |prefix[b] - prefix[a]|. Building the array costs O(n) time and space.",
+          "example": "totals = [0]\ntotals.append(totals[-1] + 4)\ntotals.append(totals[-1] + 2)\nprint(totals)",
+          "result": "[0, 4, 6]",
+          "why": "Index -1 selects the last total. Put the repeated append into a loop and return the entire list, including the initial zero.",
+          "task": "Build the prefix array, starting with zero.",
+          "scaffold": "def solve(nums):\n    prefix = [0]\n    for n in nums:\n        prefix.append(___)\n    return prefix\n\nprint(solve([3,1,4]))",
+          "expected": "[0, 3, 4, 8]",
+          "hint": "Use index -1 for the latest total and add n.",
+          "solution": "def solve(nums):\n    prefix = [0]\n    for n in nums:\n        prefix.append(prefix[-1] + n)\n    return prefix\n\nprint(solve([3,1,4]))",
+          "rule": "cases:[[[3,1,4],\"[0, 3, 4, 8]\"],[[],\"[0]\"],[[-2,5],\"[0, -2, 3]\"]]"
+        },
+        {
+          "id": 29,
+          "title": "Two pointers",
+          "idea": "Two indexes can move inward from opposite ends. A palindrome reads the same both ways. Comparing mirrored characters takes O(n) time and O(1) extra space.",
+          "example": "word = \"noon\"\nfor i in range(2):\n    print(word[i], word[-1-i])",
+          "result": "n n\no o",
+          "why": "Start at indexes 0 and len(text) − 1. Compare, move both inward, and stop when they meet or cross. A mismatch can end the search early.",
+          "task": "Return 1 for a palindrome and 0 for a mismatch. Treat an empty string as a palindrome.",
+          "scaffold": "def solve(text):\n    left, right = 0, len(text) - 1\n    while left < right:\n        if ___:\n            return 0\n        left += 1\n        right -= 1\n    return 1\n\nprint(solve(\"level\"))",
+          "expected": "1",
+          "hint": "Compare the characters at the two indexes using !=.",
+          "solution": "def solve(text):\n    left, right = 0, len(text) - 1\n    while left < right:\n        if text[left] != text[right]:\n            return 0\n        left += 1\n        right -= 1\n    return 1\n\nprint(solve(\"level\"))",
+          "rule": "cases:[[\"level\",1],[\"boat\",0],[\"abca\",0],[\"\",1]]"
+        },
+        {
+          "id": 30,
+          "title": "Sliding window",
+          "idea": "For a fixed window, add the incoming value and subtract the outgoing one. Each update takes O(1) time, so the whole scan is O(n).",
+          "example": "a = [4, 2, 7]\nfirst = sum(a[:2])\nprint(first - a[0] + a[2])",
+          "result": "9",
+          "why": "The first two values sum to 6. Removing 4 and adding 7 gives 9. For width three, initialize the best sum from the first three elements so all-negative inputs work too.",
+          "task": "Find the largest sum of three consecutive values. Assume at least three values.",
+          "scaffold": "def solve(nums):\n    window = best = sum(nums[:3])\n    for i in range(3, len(nums)):\n        window += ___\n        best = max(best, window)\n    return best\n\nprint(solve([1,2,3,8]))",
+          "expected": "13",
+          "hint": "The outgoing value is three indexes behind i.",
+          "solution": "def solve(nums):\n    window = best = sum(nums[:3])\n    for i in range(3, len(nums)):\n        window += nums[i] - nums[i-3]\n        best = max(best, window)\n    return best\n\nprint(solve([1,2,3,8]))",
+          "rule": "cases:[[[1,2,3,8],13],[[-5,-2,-1,-7],-8],[[4,3,2,1,10],13]]"
+        }
+      ]
+    },
+    {
+      "title": "Hashing & linear structures",
+      "symbol": "layers",
+      "lessons": [
+        {
+          "id": 31,
+          "title": "Hash maps",
+          "idea": "Dictionaries use hashing to locate keys in O(1) time on average. A frequency map counts each distinct item in one pass.",
+          "example": "counts = {}\nfor n in [4, 4, 2]:\n    counts[n] = counts.get(n, 0) + 1\nprint(counts)",
+          "result": "{4: 2, 2: 1}",
+          "why": "The first 4 starts with a count of zero. The next finds the existing count. Use max(counts.values(), default=0) to get the largest frequency safely.",
+          "task": "Count occurrences of each letter and return the highest frequency, or 0 for empty text.",
+          "scaffold": "def solve(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = ___\n    return max(counts.values(), default=0)\n\nprint(solve(\"banana\"))",
+          "expected": "3",
+          "hint": "Get the previous count with a default of zero, then increment it.",
+          "solution": "def solve(text):\n    counts = {}\n    for ch in text:\n        counts[ch] = counts.get(ch, 0) + 1\n    return max(counts.values(), default=0)\n\nprint(solve(\"banana\"))",
+          "rule": "cases:[[\"banana\",3],[\"\",0],[\"abc\",1]]"
+        },
+        {
+          "id": 32,
+          "title": "Stacks",
+          "idea": "A stack removes the most recently added item first. List append and pop at the end take O(1) amortized time.",
+          "example": "stack = [\"a\", \"b\"]\nprint(stack.pop())\nprint(stack)",
+          "result": "b\n['a']",
+          "why": "Turn the word into a list with list(text). Pop until the stack is empty, saving each removed item. Use \"\".join(items) to combine characters into a string.",
+          "task": "Use a stack to reverse a string by removing one letter per step.",
+          "scaffold": "def solve(text):\n    stack = list(text)\n    result = []\n    while stack:\n        result.append(___)\n    return \"\".join(result)\n\nprint(solve(\"python\"))",
+          "expected": "nohtyp",
+          "hint": "Use pop() with no index to remove the last letter.",
+          "solution": "def solve(text):\n    stack = list(text)\n    result = []\n    while stack:\n        result.append(stack.pop())\n    return \"\".join(result)\n\nprint(solve(\"python\"))",
+          "rule": "cases:[[\"python\",\"nohtyp\"],[\"aba\",\"aba\"],[\"xy\",\"yx\"]]"
+        },
+        {
+          "id": 33,
+          "title": "Queues",
+          "idea": "Queues serve the oldest item first. A deque supports constant-time insertion and removal at either end.",
+          "example": "from collections import deque\nq = deque([1, 2, 3])\nprint(q.popleft())\nprint(q[0])",
+          "result": "1\n2",
+          "why": "popleft removes the front item and returns it. To rotate the queue, append that item at the back before reading the front.",
+          "task": "Move the first person to the back of a nonempty queue. Return the new front.",
+          "scaffold": "from collections import deque\n\ndef solve(line):\n    queue = deque(line)\n    queue.append(___)\n    return queue[0]\n\nprint(solve([\"Ada\",\"Sam\",\"Jo\"]))",
+          "expected": "Sam",
+          "hint": "Use popleft() to remove and return the oldest entry.",
+          "solution": "from collections import deque\n\ndef solve(line):\n    queue = deque(line)\n    queue.append(queue.popleft())\n    return queue[0]\n\nprint(solve([\"Ada\",\"Sam\",\"Jo\"]))",
+          "rule": "cases:[[[\"Ada\",\"Sam\",\"Jo\"],\"Sam\"],[[\"Lee\"],\"Lee\"],[[1,2],2]]"
+        },
+        {
+          "id": 34,
+          "title": "Linked lists",
+          "idea": "Each node contains a value and a reference to the next node. The last link is None. Traversing n nodes takes O(n) time.",
+          "example": "tail = {\"value\": 8, \"next\": None}\nhead = {\"value\": 3, \"next\": tail}\nprint(head[\"next\"][\"value\"])",
+          "result": "8",
+          "why": "The next field points to another node. Build the list from right to left using reversed(nums), starting with None. Walk from the head, adding each value and moving to the next node.",
+          "task": "Follow the links and sum all node values. Here each node is a dictionary.",
+          "scaffold": "def solve(nums):\n    node = None\n    for n in reversed(nums):\n        node = {\"value\": n, \"next\": node}\n    total = 0\n    while node:\n        total += node[\"value\"]\n        node = ___\n    return total\n\nprint(solve([2,3,7]))",
+          "expected": "12",
+          "hint": "Read the next field of the current node.",
+          "solution": "def solve(nums):\n    node = None\n    for n in reversed(nums):\n        node = {\"value\": n, \"next\": node}\n    total = 0\n    while node:\n        total += node[\"value\"]\n        node = node[\"next\"]\n    return total\n\nprint(solve([2,3,7]))",
+          "rule": "cases:[[[2,3,7],12],[[],0],[[1,-1],0]]"
+        }
+      ]
+    },
+    {
+      "title": "Search & sorting",
+      "symbol": "arrow-down-wide-narrow",
+      "lessons": [
+        {
+          "id": 35,
+          "title": "Binary search",
+          "idea": "On a sorted array, compare the middle value with the target and discard half the remaining range. This takes O(log n) time.",
+          "example": "a = [2, 5, 9, 12]\nlo, hi = 0, len(a) - 1\nmid = (lo + hi) // 2\nprint(mid, a[mid])",
+          "result": "1 5",
+          "why": "For a target of 9, the value 5 is too small, so the next search starts at index 2. While lo ≤ hi, recompute mid. Return the matching index, shrink the range on a miss, or return -1 when it becomes empty.",
+          "task": "Find 8 in a sorted list of distinct integers. Move the lower bound when the middle value is too small.",
+          "scaffold": "def solve(nums):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == 8:\n            return mid\n        if nums[mid] < 8:\n            lo = ___\n        else:\n            hi = mid - 1\n    return -1\n\nprint(solve([1,3,6,8]))",
+          "expected": "3",
+          "hint": "Skip the middle value by moving one step to its right.",
+          "solution": "def solve(nums):\n    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == 8:\n            return mid\n        if nums[mid] < 8:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(solve([1,3,6,8]))",
+          "rule": "cases:[[[1,3,6,8],3],[[8,9,10],0],[[],-1],[[1,7],-1]]"
+        },
+        {
+          "id": 36,
+          "title": "Insertion sort",
+          "idea": "Keep the left side sorted. Move each new item left until its neighbor is smaller or equal. Worst-case time is O(n²), with O(1) extra space.",
+          "example": "a = [5, 2]\na[0], a[1] = a[1], a[0]\nprint(a)",
+          "result": "[2, 5]",
+          "why": "Python reads both right-hand values before assigning. Start at index 1. For each item, swap it left while there is a larger neighbor. Stop before crossing index 0.",
+          "task": "Sort ascending by swapping adjacent items that are out of order.",
+          "scaffold": "def solve(nums):\n    for i in range(1, len(nums)):\n        j = i\n        while j > 0 and ___:\n            nums[j], nums[j-1] = nums[j-1], nums[j]\n            j -= 1\n    return nums\n\nprint(solve([4,1,2]))",
+          "expected": "[1, 2, 4]",
+          "hint": "Move the current value left if it is smaller than its predecessor.",
+          "solution": "def solve(nums):\n    for i in range(1, len(nums)):\n        j = i\n        while j > 0 and nums[j] < nums[j-1]:\n            nums[j], nums[j-1] = nums[j-1], nums[j]\n            j -= 1\n    return nums\n\nprint(solve([4,1,2]))",
+          "rule": "cases:[[[4,1,2],\"[1, 2, 4]\"],[[],\"[]\"],[[2,-1,2],\"[-1, 2, 2]\"]]"
+        },
+        {
+          "id": 37,
+          "title": "Recursion",
+          "idea": "A recursive function calls itself on a smaller input until a base case stops it. Factorial multiplies n by the factorial of n − 1. This uses O(n) calls and stack space.",
+          "example": "def countdown(n):\n    if n == 0:\n        return 0\n    return n + countdown(n - 1)\n\nprint(countdown(3))",
+          "result": "6",
+          "why": "The calls expand to 3 + 2 + 1 + 0. Factorial uses multiplication, so its base case must return 1.",
+          "task": "Compute factorial for nonnegative n. The factorial of zero is 1.",
+          "scaffold": "def solve(n):\n    if n == 0:\n        return 1\n    return ___\n\nprint(solve(5))",
+          "expected": "120",
+          "hint": "Multiply n by the result for n minus one.",
+          "solution": "def solve(n):\n    if n == 0:\n        return 1\n    return n * solve(n - 1)\n\nprint(solve(5))",
+          "rule": "cases:[[5,120],[0,1],[3,6]]"
+        },
+        {
+          "id": 38,
+          "title": "Merge sort",
+          "idea": "Split the list in half, recursively sort each half and merge the sorted halves. Each level takes O(n) work across O(log n) levels.",
+          "example": "left, right = [1, 5], [3, 4]\nprint(min(left[0], right[0]))\nprint(left[1:] + right)",
+          "result": "1\n[5, 3, 4]",
+          "why": "The first value chosen is 1. Compare 5 with 3 next. Recurse until each half has at most one item. Merge using two indexes, advancing only the one you picked, then append any leftover items.",
+          "task": "Choose the smaller front element during the merge. Return a sorted list.",
+          "scaffold": "def solve(a):\n    if len(a) < 2:\n        return a\n    mid = len(a) // 2\n    left, right = solve(a[:mid]), solve(a[mid:])\n    out = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if ___:\n            out.append(left[i])\n            i += 1\n        else:\n            out.append(right[j])\n            j += 1\n    return out + left[i:] + right[j:]\n\nprint(solve([5,2,4,1]))",
+          "expected": "[1, 2, 4, 5]",
+          "hint": "Compare left[i] and right[j]. Take the left item on a tie.",
+          "solution": "def solve(a):\n    if len(a) < 2:\n        return a\n    mid = len(a) // 2\n    left, right = solve(a[:mid]), solve(a[mid:])\n    out = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            out.append(left[i])\n            i += 1\n        else:\n            out.append(right[j])\n            j += 1\n    return out + left[i:] + right[j:]\n\nprint(solve([5,2,4,1]))",
+          "rule": "cases:[[[5,2,4,1],\"[1, 2, 4, 5]\"],[[],\"[]\"],[[2,1,2],\"[1, 2, 2]\"]]"
+        }
+      ]
+    },
+    {
+      "title": "Trees & heaps",
+      "symbol": "network",
+      "lessons": [
+        {
+          "id": 39,
+          "title": "Binary trees",
+          "idea": "A binary tree has at most two children per node. Here each node is [value, left, right], and [] means no child. Inorder traversal visits left, root, then right in O(n) time.",
+          "example": "node = [7, [3, [], []], []]\nvalue, left, right = node\nprint(left[0], value)",
+          "result": "3 7",
+          "why": "For an empty tree return []. Otherwise unpack each node. Visit the left child recursively, add the current value, then visit the right child.",
+          "task": "Return the inorder sequence by combining the two subtree lists with the root value between them.",
+          "scaffold": "def solve(tree):\n    if not tree:\n        return []\n    value, left, right = tree\n    return ___\n\nprint(solve([2,[1,[],[]],[3,[],[]]]))",
+          "expected": "[1, 2, 3]",
+          "hint": "Join three lists with +. Wrap the value in brackets.",
+          "solution": "def solve(tree):\n    if not tree:\n        return []\n    value, left, right = tree\n    return solve(left) + [value] + solve(right)\n\nprint(solve([2,[1,[],[]],[3,[],[]]]))",
+          "rule": "cases:[[[2,[1,[],[]],[3,[],[]]],\"[1, 2, 3]\"],[[],\"[]\"],[[4,[],[1,[],[]]],\"[4, 1]\"]]"
+        },
+        {
+          "id": 40,
+          "title": "Binary search trees",
+          "idea": "A search tree stores smaller values on the left and larger ones on the right. Searching follows one path. A balanced tree takes O(log n) time, while a chain takes O(n).",
+          "example": "tree = [6, [2, [], []], [9, [], []]]\nvalue, left, right = tree\nprint(left[0] if 2 < value else right[0])",
+          "result": "2",
+          "why": "While the current tree is nonempty, unpack the root and both children. If you find the target, return 1. Otherwise follow only the possible side. Return 0 when that side is empty.",
+          "task": "Return 1 if the tree contains 5 and 0 otherwise.",
+          "scaffold": "def solve(tree):\n    while tree:\n        value, left, right = tree\n        if value == 5:\n            return 1\n        tree = left if ___ else right\n    return 0\n\nprint(solve([8,[5,[],[]],[]]))",
+          "expected": "1",
+          "hint": "Move left when the target is smaller than the current value.",
+          "solution": "def solve(tree):\n    while tree:\n        value, left, right = tree\n        if value == 5:\n            return 1\n        tree = left if 5 < value else right\n    return 0\n\nprint(solve([8,[5,[],[]],[]]))",
+          "rule": "cases:[[[8,[5,[],[]],[]],1],[[3,[],[5,[],[]]],1],[[7,[],[]],0]]"
+        },
+        {
+          "id": 41,
+          "title": "Min heaps",
+          "idea": "A min heap keeps the smallest element at the root. Python’s heapq.heapify builds a heap in O(n), and each heappop removes the minimum in O(log n).",
+          "example": "import heapq\na = [6, 2, 4]\nheapq.heapify(a)\nprint(heapq.heappop(a))\nprint(a[0])",
+          "result": "2\n4",
+          "why": "After removing 2 the next minimum is 4. heapify changes the input list in place. Save each removed value before adding them.",
+          "task": "Remove the two smallest numbers and return their sum. The list contains at least two numbers.",
+          "scaffold": "import heapq\n\ndef solve(nums):\n    heapq.heapify(nums)\n    first = heapq.heappop(nums)\n    return first + ___\n\nprint(solve([7,1,8,3]))",
+          "expected": "4",
+          "hint": "Call heappop on the same heap a second time.",
+          "solution": "import heapq\n\ndef solve(nums):\n    heapq.heapify(nums)\n    first = heapq.heappop(nums)\n    return first + heapq.heappop(nums)\n\nprint(solve([7,1,8,3]))",
+          "rule": "cases:[[[7,1,8,3],4],[[3,3,8],6],[[0,-2],-2]]"
+        }
+      ]
+    },
+    {
+      "title": "Graphs",
+      "symbol": "waypoints",
+      "lessons": [
+        {
+          "id": 42,
+          "title": "Depth-first search",
+          "idea": "A graph connects vertices with edges. An adjacency list stores each vertex’s neighbors. Depth-first search follows one branch before returning. A visited set prevents cycles. Time is O(V + E) for V vertices and E edges.",
+          "example": "graph = [[1, 2], [], [1]]\nseen = {0}\nfor w in graph[0]:\n    seen.add(w)\nprint(len(seen))",
+          "result": "3",
+          "why": "This visits only immediate neighbors. To go deeper, define visit(v) inside solve. Skip previously seen vertices, mark v before recursing, then visit every outgoing neighbor. Start at 0 and return the size of seen.",
+          "task": "Count the vertices reachable from vertex 0, including 0. Each row lists outgoing neighbors.",
+          "scaffold": "def solve(graph):\n    seen = set()\n    def visit(v):\n        if v in seen:\n            return\n        seen.add(v)\n        for neighbor in graph[v]:\n            ___\n    visit(0)\n    return len(seen)\n\nprint(solve([[1],[2],[0],[]]))",
+          "expected": "3",
+          "hint": "Call visit recursively for each neighbor.",
+          "solution": "def solve(graph):\n    seen = set()\n    def visit(v):\n        if v in seen:\n            return\n        seen.add(v)\n        for neighbor in graph[v]:\n            visit(neighbor)\n    visit(0)\n    return len(seen)\n\nprint(solve([[1],[2],[0],[]]))",
+          "rule": "cases:[[[[1],[2],[0],[]],3],[[[]],1],[[[1,2],[],[3],[]],4]]"
+        },
+        {
+          "id": 43,
+          "title": "Breadth-first search",
+          "idea": "BFS processes vertices in layers with a queue. In an unweighted graph, the first visit gives the fewest edges from the source. Time is O(V + E).",
+          "example": "from collections import deque\nq = deque([(0, 0)])\nv, depth = q.popleft()\nq.append((2, depth + 1))\nprint(q[0])",
+          "result": "(2, 1)",
+          "why": "Store pairs of vertex and distance. Start at (0, 0). Remove from the front and enqueue unseen neighbors at the next distance. Mark them when enqueuing. Stop on reaching the last vertex.",
+          "task": "Find the shortest distance from vertex 0 to the last vertex. Return -1 if unreachable.",
+          "scaffold": "from collections import deque\n\ndef solve(graph):\n    queue = deque([(0, 0)])\n    seen = {0}\n    while queue:\n        v, distance = queue.popleft()\n        if v == len(graph) - 1:\n            return distance\n        for w in graph[v]:\n            if w not in seen:\n                seen.add(w)\n                queue.append((w, ___))\n    return -1\n\nprint(solve([[1,2],[3],[3],[]]))",
+          "expected": "2",
+          "hint": "The neighbor is one edge farther away.",
+          "solution": "from collections import deque\n\ndef solve(graph):\n    queue = deque([(0, 0)])\n    seen = {0}\n    while queue:\n        v, distance = queue.popleft()\n        if v == len(graph) - 1:\n            return distance\n        for w in graph[v]:\n            if w not in seen:\n                seen.add(w)\n                queue.append((w, distance + 1))\n    return -1\n\nprint(solve([[1,2],[3],[3],[]]))",
+          "rule": "cases:[[[[1,2],[3],[3],[]],2],[[[],[]],-1],[[[]],0],[[[1,3],[2],[3],[]],1]]"
+        },
+        {
+          "id": 44,
+          "title": "Dijkstra’s algorithm",
+          "idea": "For nonnegative edge weights, take the nearest pending vertex from a min heap. Relax an edge by updating its destination only when a cheaper route appears. Each edge is [destination, cost].",
+          "example": "import heapq\npending = [(9, 2)]\nheapq.heappush(pending, (2 + 3, 2))\nprint(heapq.heappop(pending))",
+          "result": "(5, 2)",
+          "why": "A cheaper route to vertex 2 is removed first. Start with best = {0: 0} and a heap containing (0, 0). Pop the cheapest pair. Skip outdated costs. For each edge, save and push improvements. Use infinity for unknown costs.",
+          "task": "Return the lowest cost from vertex 0 to the last vertex, or -1 if unreachable.",
+          "scaffold": "import heapq\n\ndef solve(graph):\n    best = {0: 0}\n    heap = [(0, 0)]\n    while heap:\n        cost, v = heapq.heappop(heap)\n        if cost != best[v]:\n            continue\n        for w, weight in graph[v]:\n            candidate = ___\n            if candidate < best.get(w, float(\"inf\")):\n                best[w] = candidate\n                heapq.heappush(heap, (candidate, w))\n    return best.get(len(graph)-1, -1)\n\nprint(solve([[[1,2],[2,9]],[[2,3]],[]]))",
+          "expected": "5",
+          "hint": "Add the weight of the current edge to the cost of reaching v.",
+          "solution": "import heapq\n\ndef solve(graph):\n    best = {0: 0}\n    heap = [(0, 0)]\n    while heap:\n        cost, v = heapq.heappop(heap)\n        if cost != best[v]:\n            continue\n        for w, weight in graph[v]:\n            candidate = cost + weight\n            if candidate < best.get(w, float(\"inf\")):\n                best[w] = candidate\n                heapq.heappush(heap, (candidate, w))\n    return best.get(len(graph)-1, -1)\n\nprint(solve([[[1,2],[2,9]],[[2,3]],[]]))",
+          "rule": "cases:[[[[[1,2],[2,9]],[[2,3]],[]],5],[[[],[]],-1],[[[[1,0]],[]],0]]"
+        }
+      ]
+    },
+    {
+      "title": "Problem solving",
+      "symbol": "puzzle",
+      "lessons": [
+        {
+          "id": 45,
+          "title": "Greedy algorithms",
+          "idea": "To attend as many non-overlapping meetings as possible, always pick the compatible meeting that ends earliest. This leaves the most room for later meetings. Sorting costs O(n log n).",
+          "example": "meetings = [[1, 8], [2, 3]]\nprint(sorted(meetings, key=lambda m: m[1]))",
+          "result": "[[2, 3], [1, 8]]",
+          "why": "The small function after key returns the end time. Keep track of the last accepted end, starting at negative infinity. Count a meeting if its start is at least that end, then update the end.",
+          "task": "Sort [start, end] pairs by end time. Meetings may touch at endpoints.",
+          "scaffold": "def solve(meetings):\n    end = float(\"-inf\")\n    count = 0\n    for a, b in sorted(meetings, key=lambda pair: ___):\n        if a >= end:\n            count += 1\n            end = b\n    return count\n\nprint(solve([[0,9],[1,3],[3,5],[5,7]]))",
+          "expected": "3",
+          "hint": "The lambda returns the second value in each pair.",
+          "solution": "def solve(meetings):\n    end = float(\"-inf\")\n    count = 0\n    for a, b in sorted(meetings, key=lambda pair: pair[1]):\n        if a >= end:\n            count += 1\n            end = b\n    return count\n\nprint(solve([[0,9],[1,3],[3,5],[5,7]]))",
+          "rule": "cases:[[[[0,9],[1,3],[3,5],[5,7]],3],[[],0],[[[1,2],[1,3]],1]]"
+        },
+        {
+          "id": 46,
+          "title": "Backtracking",
+          "idea": "Build a partial solution, explore it, then undo the last choice. For n positions with two options there are 2ⁿ complete paths.",
+          "example": "path = [\"0\"]\nfor bit in \"01\":\n    path.append(bit)\n    print(\"\".join(path))\n    path.pop()",
+          "result": "00\n01",
+          "why": "Popping restores the original prefix before the next choice. Use a nested recursive function to extend the prefix until its length reaches n. Save each completed string and return before exploring more choices.",
+          "task": "Generate all binary strings of length n in order. Remove the last bit after exploring each branch.",
+          "scaffold": "def solve(n):\n    result, bits = [], []\n    def search():\n        if len(bits) == n:\n            result.append(\"\".join(bits))\n            return\n        for bit in \"01\":\n            bits.append(bit)\n            search()\n            ___\n    search()\n    return result\n\nprint(solve(2))",
+          "expected": "['00', '01', '10', '11']",
+          "hint": "Use pop on the bits list after search returns.",
+          "solution": "def solve(n):\n    result, bits = [], []\n    def search():\n        if len(bits) == n:\n            result.append(\"\".join(bits))\n            return\n        for bit in \"01\":\n            bits.append(bit)\n            search()\n            bits.pop()\n    search()\n    return result\n\nprint(solve(2))",
+          "rule": "cases:[[2,\"['00', '01', '10', '11']\"],[1,\"['0', '1']\"],[0,\"['']\"]]"
+        },
+        {
+          "id": 47,
+          "title": "Dynamic programming",
+          "idea": "Break a problem into smaller overlapping problems and reuse their answers. To climb n steps taking one or two at a time, the last move comes from n − 1 or n − 2. Keep just two counts for O(n) time and O(1) stored counts.",
+          "example": "ways = [1, 1]\nfor step in range(2, 5):\n    ways.append(ways[-1] + ways[-2])\nprint(ways)",
+          "result": "[1, 1, 2, 3, 5]",
+          "why": "Step 4 has five routes. To avoid storing the entire list, keep only the last two counts. Update both at once using a, b = b, a + b.",
+          "task": "Count ways to reach step n. There is one way to stay at step zero.",
+          "scaffold": "def solve(n):\n    a, b = 1, 1\n    for step in range(2, n + 1):\n        a, b = b, ___\n    return b\n\nprint(solve(5))",
+          "expected": "8",
+          "hint": "Add the two previous counts. Python evaluates both right-hand expressions before assigning.",
+          "solution": "def solve(n):\n    a, b = 1, 1\n    for step in range(2, n + 1):\n        a, b = b, a + b\n    return b\n\nprint(solve(5))",
+          "rule": "cases:[[5,8],[0,1],[1,1],[8,34]]"
+        },
+        {
+          "id": 48,
+          "title": "Coin change",
+          "idea": "Let dp[x] be the fewest coins needed to make x. For each coin c that fits, try one coin plus dp[x − c]. This takes O(amount × number of coins) time.",
+          "example": "dp = [0, 1, 2, 1]\nprint(min(1 + dp[3], 1 + dp[1]))",
+          "result": "2",
+          "why": "With coins of 1 and 3, making 4 takes two coins. In the exercise, initialize dp[0] to zero and larger entries to infinity. Fill amounts in ascending order and try every coin that fits.",
+          "task": "Using unlimited coins of 1, 3 and 4, find the minimum number for a nonnegative amount. For 6, choosing 3 twice beats choosing 4 first.",
+          "scaffold": "def solve(amount):\n    dp = [0] + [float(\"inf\")] * amount\n    for x in range(1, amount + 1):\n        for coin in [1, 3, 4]:\n            if coin <= x:\n                dp[x] = min(dp[x], ___)\n    return dp[amount]\n\nprint(solve(6))",
+          "expected": "2",
+          "hint": "Look up the subproblem after subtracting the coin, then add one.",
+          "solution": "def solve(amount):\n    dp = [0] + [float(\"inf\")] * amount\n    for x in range(1, amount + 1):\n        for coin in [1, 3, 4]:\n            if coin <= x:\n                dp[x] = min(dp[x], 1 + dp[x - coin])\n    return dp[amount]\n\nprint(solve(6))",
+          "rule": "cases:[[6,2],[0,0],[8,2],[2,2]]"
+        }
+      ]
+    },
+    {
+      "title": "Practice challenges",
+      "symbol": "trophy",
+      "lessons": [
+        {
+          "id": 49,
+          "title": "Two sum",
+          "idea": "Track earlier values in a dictionary. Each lookup asks whether a previous value completes the target sum. This takes O(n) expected time and O(n) space.",
+          "example": "seen = {4: 0}\ncurrent = 6\nprint(seen[10 - current])",
+          "result": "0",
+          "why": "The map holds a value and its earlier index. Look for the missing partner before inserting the current value so a number cannot pair with itself. Return the earlier index first.",
+          "task": "Return two distinct indexes whose values sum to 10. Return [] if there is no pair. Use the first match encountered.",
+          "scaffold": "def solve(nums):\n    seen = {}\n    for i, n in enumerate(nums):\n        needed = ___\n        if needed in seen:\n            return [seen[needed], i]\n        seen[n] = i\n    return []\n\nprint(solve([3,1,7]))",
+          "expected": "[0, 2]",
+          "hint": "Subtract the current value from the target.",
+          "solution": "def solve(nums):\n    seen = {}\n    for i, n in enumerate(nums):\n        needed = 10 - n\n        if needed in seen:\n            return [seen[needed], i]\n        seen[n] = i\n    return []\n\nprint(solve([3,1,7]))",
+          "rule": "cases:[[[3,1,7],\"[0, 2]\"],[[5,5],\"[0, 1]\"],[[5],\"[]\"],[[-1,11],\"[0, 1]\"]]"
+        },
+        {
+          "id": 50,
+          "title": "Balanced brackets",
+          "idea": "Use a stack of opening brackets. A closing bracket must match the most recent opening bracket, and no opening brackets may remain at the end.",
+          "example": "pairs = {\")\": \"(\", \"]\": \"[\"}\nstack = [\"(\"]\nprint(stack.pop() == pairs[\")\"])",
+          "result": "True",
+          "why": "Push opening brackets. Before popping for a closing bracket, check the stack is nonempty. Reject a mismatch immediately. At the end return 1 only for an empty stack.",
+          "task": "Return 1 for balanced round and square brackets and 0 otherwise.",
+          "scaffold": "def solve(text):\n    stack = []\n    pairs = {\")\": \"(\", \"]\": \"[\"}\n    for ch in text:\n        if ch in pairs:\n            if not stack or ___:\n                return 0\n        else:\n            stack.append(ch)\n    return int(not stack)\n\nprint(solve(\"([])\"))",
+          "expected": "1",
+          "hint": "Pop the most recent opener and compare it with pairs[ch].",
+          "solution": "def solve(text):\n    stack = []\n    pairs = {\")\": \"(\", \"]\": \"[\"}\n    for ch in text:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return 0\n        else:\n            stack.append(ch)\n    return int(not stack)\n\nprint(solve(\"([])\"))",
+          "rule": "cases:[[\"([])\",1],[\"([)]\",0],[\"]\",0],[\"(\",0],[\"()[]\",1]]"
+        }
+      ]
+    }
+  ]
+}
