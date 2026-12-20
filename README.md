@@ -1,6 +1,6 @@
 # PyPath website
 
-The home page includes a searchable library with 17 Python Basics, 9 Python Essentials and 25 Data Structures & Algorithms lessons. Each lesson has a bookmarkable URL, such as [binary search](http://127.0.0.1:5317/#/learn/36).
+The home page includes a searchable library with 17 Python Basics, 9 Python Essentials, 25 Data Structures & Algorithms lessons and 12 interview questions. Each lesson has a bookmarkable URL, such as [binary search](http://127.0.0.1:5317/#/learn/36).
 
 ## Development
 
@@ -8,7 +8,7 @@ Use Node.js 24 or newer and run `npm ci` on a fresh checkout. Run `npm run dev` 
 
 - `src/pages/` holds the course library, lessons, notes and leaderboard. The playground reuses the editor in `src/components/`.
 - `src/hooks/` manages Python execution and score synchronization.
-- `src/data/` contains the three course files and their shared index. Keep existing lesson IDs stable because notes, URLs and scores depend on them.
+- `src/data/` contains the four course files and their shared index. Keep existing lesson IDs stable because notes, URLs and scores depend on them.
 - `src/utils/` handles progress and achievements. Styles live in `src/styles/`.
 - `public/` contains illustrations and the Python worker. Vite copies Pyodide from npm to the ignored `public/pyodide/` folder.
 - `server/` serves the production build and SQLite leaderboard. The database stays in the project root outside the served files.
@@ -27,6 +27,10 @@ Use the same browser profile and address each time. Clearing site data removes s
 Python runs in a fresh browser worker with a 12-second limit. Use your own trusted code. Interactive terminal input and installing extra packages are outside the scope of these exercises.
 
 Run `npm test` to check lesson solutions, starter code and syntax error reporting.
+
+## Interview practice
+
+The [interview track](http://127.0.0.1:5317/#/learn/52) includes four medium and eight hard problems. Write solve and return the result. Run code checks multiple inputs directly. Timing and complexity targets are for self-assessment. Use the follow-up to practice explaining your approach. Interview completions count toward DSA scores.
 
 ## Static hosting
 

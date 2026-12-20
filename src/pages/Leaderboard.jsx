@@ -127,8 +127,8 @@ export default function Leaderboard({ data, setData, scores }) {
               {period === 'week'
                 ? 'New lessons synced since Monday, 00:00 UTC'
                 : period === 'dsa'
-                  ? 'Data Structures & Algorithms lessons only'
-                  : 'All completed lessons across the three paths'}
+                  ? 'DSA and interview problems'
+                  : 'All completed lessons across all paths'}
             </span>
             <button
               id="refresh"

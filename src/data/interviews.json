@@ -1,0 +1,417 @@
+{
+  "title": "Interview Practice",
+  "level": "Medium & Hard",
+  "symbol": "trophy",
+  "description": "Solve 12 coding interview problems from scratch. Test edge cases, explain your strategy and analyze complexity.",
+  "units": [
+    {
+      "title": "Interview warm-up",
+      "symbol": "rocket",
+      "lessons": [
+        {
+          "id": 51,
+          "title": "Target sum ranges",
+          "difficulty": "Medium",
+          "minutes": 25,
+          "params": "nums, target",
+          "task": "Count the nonempty contiguous slices of nums that sum to target. Count different positions separately, even if their values match.",
+          "constraints": "Up to 100,000 integers, including negatives and zeros. Aim for O(n) time.",
+          "why": "The first two elements and the last two elements both add to 3.",
+          "hint": "What earlier running total would make a slice ending here sum to target?",
+          "idea": "Store frequencies of earlier prefix sums. Seed zero once for slices starting at the first item. Look up the difference before recording the new total to exclude empty slices. O(n) expected time and O(n) space.",
+          "followUp": "Why does shrinking a window when its sum exceeds the target fail with negative values?",
+          "body": "    counts = {0: 1}\n    total = answer = 0\n    for x in nums:\n        total += x\n        answer += counts.get(total - target, 0)\n        counts[total] = counts.get(total, 0) + 1\n    return answer",
+          "cases": [
+            [[[1, 2, 1], 3], 2],
+            [[[0, 0, 0], 0], 6],
+            [[[], 0], 0],
+            [[[1, -1, 1, -1], 0], 4],
+            [[[-2, -1, 2], -3], 1],
+            [[[5], 5], 1],
+            [[[4, 3], 2], 0]
+          ]
+        },
+        {
+          "id": 52,
+          "title": "Meeting rooms",
+          "difficulty": "Medium",
+          "minutes": 25,
+          "params": "intervals",
+          "task": "Return the fewest rooms needed to host all meetings. Each pair is [start, end]. A room can be reused exactly when its previous meeting ends. Input may be unsorted.",
+          "constraints": "0 to 100,000 meetings. Start is strictly less than end. Aim for O(n log n) time.",
+          "why": "At time 5, two meetings overlap. The meeting starting at 10 reuses the room vacated at 10.",
+          "hint": "What matters about a meeting once it has started?",
+          "idea": "Process starts in order. Remove all finished meetings from a min heap of end times before inserting the new one. The peak heap size is the peak simultaneous demand. O(n log n) time and O(n) space.",
+          "followUp": "How would you also return a room assignment for each meeting in the original order?",
+          "body": "    import heapq\n    active = []\n    peak = 0\n    for start, end in sorted(intervals):\n        while active and active[0] <= start:\n            heapq.heappop(active)\n        heapq.heappush(active, end)\n        peak = max(peak, len(active))\n    return peak",
+          "cases": [
+            [
+              [
+                [
+                  [0, 10],
+                  [5, 15],
+                  [10, 20]
+                ]
+              ],
+              2
+            ],
+            [[[]], 0],
+            [
+              [
+                [
+                  [7, 8],
+                  [4, 7],
+                  [1, 4]
+                ]
+              ],
+              1
+            ],
+            [
+              [
+                [
+                  [1, 9],
+                  [2, 8],
+                  [3, 7]
+                ]
+              ],
+              3
+            ],
+            [
+              [
+                [
+                  [2, 4],
+                  [2, 4]
+                ]
+              ],
+              2
+            ],
+            [[[[5, 8]]], 1]
+          ]
+        },
+        {
+          "id": 53,
+          "title": "Rotated search",
+          "difficulty": "Medium",
+          "minutes": 25,
+          "params": "nums, target",
+          "task": "An increasing array of distinct integers was rotated at an unknown position, possibly by zero places. Return the index of target or -1 if it is absent.",
+          "constraints": "0 to 100,000 elements. Use O(log n) time and O(1) extra space.",
+          "why": "The value 2 sits at index 4 after rotation. The two sorted runs meet between 9 and 1.",
+          "hint": "At least one half around the midpoint is ordered. Which one?",
+          "idea": "Compare the left endpoint with the midpoint. Once you identify a sorted half, test its endpoints to decide if the target belongs there. Discard the other half. O(log n) time and O(1) extra space.",
+          "followUp": "If duplicates were allowed, when could both halves look identical at their boundaries?",
+          "body": "    lo, hi = 0, len(nums) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[lo] <= nums[mid]:\n            if nums[lo] <= target < nums[mid]:\n                hi = mid - 1\n            else:\n                lo = mid + 1\n        elif nums[mid] < target <= nums[hi]:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1",
+          "cases": [
+            [[[6, 8, 9, 1, 2, 5], 2], 4],
+            [[[], 7], -1],
+            [[[1], 1], 0],
+            [[[2, 1], 1], 1],
+            [[[1, 3, 5], 4], -1],
+            [[[3, 4, 5, 1, 2], 3], 0],
+            [[[8, 1, 2, 3], 3], 3]
+          ]
+        },
+        {
+          "id": 54,
+          "title": "Course dependencies",
+          "difficulty": "Medium",
+          "minutes": 25,
+          "params": "n, prerequisites",
+          "task": "Courses are numbered 0 to n − 1. Each pair [a, b] means b must be completed before a. Return True if you can finish every course and False otherwise.",
+          "constraints": "1 to 100,000 courses and up to 200,000 pairs. Include disconnected courses. Aim for linear time in the graph size.",
+          "why": "Course 0 enables 1 and 2. You can then take 3 after both are complete.",
+          "hint": "Which courses can you start immediately? What changes when you finish one?",
+          "idea": "Build edges from prerequisites to dependents and count incoming edges. Repeatedly remove nodes with zero prerequisites. A cycle leaves nodes unprocessed. O(V + E) time and space.",
+          "followUp": "How could you compute the fewest semesters if any number of ready courses can run together?",
+          "body": "    from collections import deque\n    edges = [[] for _ in range(n)]\n    degree = [0] * n\n    for a, b in prerequisites:\n        edges[b].append(a)\n        degree[a] += 1\n    ready = deque(i for i in range(n) if degree[i] == 0)\n    done = 0\n    while ready:\n        v = ready.popleft()\n        done += 1\n        for w in edges[v]:\n            degree[w] -= 1\n            if degree[w] == 0:\n                ready.append(w)\n    return done == n",
+          "cases": [
+            [
+              [
+                4,
+                [
+                  [1, 0],
+                  [2, 0],
+                  [3, 1],
+                  [3, 2]
+                ]
+              ],
+              true
+            ],
+            [
+              [
+                2,
+                [
+                  [0, 1],
+                  [1, 0]
+                ]
+              ],
+              false
+            ],
+            [[1, []], true],
+            [[1, [[0, 0]]], false],
+            [
+              [
+                5,
+                [
+                  [1, 0],
+                  [2, 3],
+                  [3, 2]
+                ]
+              ],
+              false
+            ],
+            [
+              [
+                4,
+                [
+                  [3, 1],
+                  [1, 2]
+                ]
+              ],
+              true
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hard · Arrays & strings",
+      "symbol": "layers",
+      "lessons": [
+        {
+          "id": 55,
+          "title": "Minimum window",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "text, pattern",
+          "task": "Find the shortest contiguous substring of text containing every character of pattern with at least the required multiplicity. Return the earliest such substring on a tie. Return an empty string for an empty pattern or no match.",
+          "constraints": "Both strings contain up to 100,000 case-sensitive ASCII letters. Aim for linear time.",
+          "why": "A match needs two A characters and one B. The final three letters satisfy that requirement without extra characters.",
+          "hint": "Track the number of required characters still missing, including duplicates. What happens when you move the left boundary?",
+          "idea": "Allow a negative count for spare letters. Expand until every requirement is met, then shrink until removing a letter creates a deficit. Keep only strictly shorter answers to preserve the earliest tie. Each pointer advances at most n times. O(n + m) time and O(alphabet size) space excluding output.",
+          "followUp": "How would you adapt this for a stream where the original string cannot be reread?",
+          "body": "    from collections import Counter\n    if not pattern:\n        return \"\"\n    need = Counter(pattern)\n    missing = len(pattern)\n    left = start = 0\n    size = len(text) + 1\n    for right, ch in enumerate(text):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n        while missing == 0:\n            if right - left + 1 < size:\n                start, size = left, right - left + 1\n            old = text[left]\n            need[old] += 1\n            if need[old] > 0:\n                missing += 1\n            left += 1\n    return text[start:start+size] if size <= len(text) else \"\"",
+          "cases": [
+            [["AZBXAAB", "AAB"], "AAB"],
+            [["abc", "aa"], ""],
+            [["abxba", "ab"], "ab"],
+            [["", "a"], ""],
+            [["bb", ""], ""],
+            [["CABEFGECD", "CE"], "EC"],
+            [["xaA", "Aa"], "aA"],
+            [["aaba", "aa"], "aa"]
+          ]
+        },
+        {
+          "id": 56,
+          "title": "Trapped rainwater",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "heights",
+          "task": "Adjacent unit-width bars form an elevation profile. Return the total volume of rainwater retained above the bars after water drains off both ends.",
+          "constraints": "0 to 100,000 nonnegative heights, each at most 1,000,000. Target O(n) time and O(1) extra space.",
+          "why": "The two low bars hold 3 and 1 units. The outside bars retain nothing.",
+          "hint": "A bar is limited by the lower of the tallest walls on either side. Which side can you settle now?",
+          "idea": "Advance the side with the smaller known boundary. The opposite boundary already supports that water level, so unseen bars cannot lower it. Update the running wall before measuring depth. O(n) time and O(1) space.",
+          "followUp": "Explain why the maximum height of the entire array is insufficient to price each bar.",
+          "body": "    i, j = 0, len(heights) - 1\n    left = right = water = 0\n    while i <= j:\n        if left <= right:\n            left = max(left, heights[i])\n            water += left - heights[i]\n            i += 1\n        else:\n            right = max(right, heights[j])\n            water += right - heights[j]\n            j -= 1\n    return water",
+          "cases": [
+            [[[3, 0, 2, 4]], 4],
+            [[[]], 0],
+            [[[1, 2, 3]], 0],
+            [[[4, 3, 2, 1]], 0],
+            [[[4, 2, 0, 3, 2, 5]], 9],
+            [[[5, 0, 5, 0, 5]], 10],
+            [[[2]], 0]
+          ]
+        },
+        {
+          "id": 57,
+          "title": "Largest histogram area",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "heights",
+          "task": "Find the area of the largest axis-aligned rectangle that fits beneath consecutive unit-width bars. Its base must lie on the horizontal axis.",
+          "constraints": "0 to 100,000 nonnegative integer heights. Aim for O(n) time.",
+          "why": "The adjacent bars of heights 5 and 6 support a rectangle of height 5 and width 2.",
+          "hint": "For each height, when do you first know that its rectangle cannot extend any farther right?",
+          "idea": "Maintain increasing heights with their earliest start indexes. A shorter bar closes taller rectangles and inherits their earliest start. Process a final zero to close the rest. Each height enters and leaves the stack at most once. O(n) time and O(n) space.",
+          "followUp": "What would change if bars had unequal widths?",
+          "body": "    stack = []\n    best = 0\n    for i, h in enumerate(heights + [0]):\n        start = i\n        while stack and stack[-1][1] > h:\n            start, height = stack.pop()\n            best = max(best, height * (i - start))\n        if not stack or stack[-1][1] < h:\n            stack.append((start, h))\n    return best",
+          "cases": [
+            [[[2, 1, 5, 6, 2, 3]], 10],
+            [[[]], 0],
+            [[[2, 2, 2]], 6],
+            [[[2, 1, 2]], 3],
+            [[[1, 2, 3, 4]], 6],
+            [[[4, 3, 2, 1]], 6],
+            [[[0, 9, 0]], 9]
+          ]
+        },
+        {
+          "id": 58,
+          "title": "Sliding window maximum",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "nums, k",
+          "task": "Return a list of the maximum values of every consecutive window of size k, moving one position at a time from left to right.",
+          "constraints": "1 ≤ k ≤ len(nums) ≤ 100,000. Include negative values and duplicates. Target O(n) time and O(k) extra space excluding output.",
+          "why": "The windows [4, 1, 3], [1, 3, 5] and [3, 5, 2] have maxima 4, 5 and 5.",
+          "hint": "A newer value at least as large as an older one makes the older value unnecessary. Store indexes so you can also detect expiry.",
+          "idea": "Keep candidate indexes in a deque with decreasing values. Expire indexes at the front, discard dominated candidates at the back, then read the front for each full window. Each index is inserted and removed at most once. O(n) time and O(k) auxiliary space.",
+          "followUp": "Why can a single iteration remove k items while the whole algorithm still takes linear time?",
+          "body": "    from collections import deque\n    q = deque()\n    result = []\n    for i, x in enumerate(nums):\n        while q and q[0] <= i - k:\n            q.popleft()\n        while q and nums[q[-1]] <= x:\n            q.pop()\n        q.append(i)\n        if i >= k - 1:\n            result.append(nums[q[0]])\n    return result",
+          "cases": [
+            [
+              [[4, 1, 3, 5, 2], 3],
+              [4, 5, 5]
+            ],
+            [[[1], 1], [1]],
+            [
+              [[-3, -1, -2], 2],
+              [-1, -1]
+            ],
+            [
+              [[5, 5, 2, 1], 2],
+              [5, 5, 2]
+            ],
+            [[[4, 3, 2], 3], [4]],
+            [
+              [[1, 2, 3], 1],
+              [1, 2, 3]
+            ],
+            [
+              [[9, 2, 1, 0], 2],
+              [9, 2, 1]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Hard · Advanced",
+      "symbol": "puzzle",
+      "lessons": [
+        {
+          "id": 59,
+          "title": "Shortest word ladder",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "start, end, words",
+          "task": "Change exactly one letter per move. Each word you move to must occur in words, including the end word. Return the fewest moves from start to end, or -1 if unreachable. Identical endpoints need zero moves.",
+          "constraints": "Up to 5,000 distinct lowercase words, all the same length L between 1 and 10. Avoid comparing every pair.",
+          "why": "One shortest route is cold → cord → card → ward → warm. Four changes are required.",
+          "hint": "Treat words as vertices. How could you group neighbors that differ only at one position?",
+          "idea": "Index wildcard patterns and explore them in BFS order. After scanning a pattern once, remove its bucket because no later visit can offer a shorter path through it. Creating and hashing length-L strings costs O(NL²) time and up to O(NL²) space.",
+          "followUp": "How would you reconstruct a shortest sequence, or find all shortest sequences?",
+          "body": "    from collections import defaultdict, deque\n    def patterns(word):\n        for i in range(len(word)):\n            yield word[:i] + \"*\" + word[i+1:]\n\n    groups = defaultdict(list)\n    for word in words:\n        for key in patterns(word):\n            groups[key].append(word)\n    queue = deque([(start, 0)])\n    seen = {start}\n    while queue:\n        word, distance = queue.popleft()\n        if word == end:\n            return distance\n        for key in patterns(word):\n            for nxt in groups.pop(key, []):\n                if nxt not in seen:\n                    seen.add(nxt)\n                    queue.append((nxt, distance + 1))\n    return -1",
+          "cases": [
+            [["cold", "warm", ["cord", "card", "ward", "warm", "word"]], 4],
+            [["a", "a", []], 0],
+            [["hit", "hot", []], -1],
+            [["cat", "dog", ["dog", "cab"]], -1],
+            [["a", "z", ["z"]], 1],
+            [["aaa", "bbb", ["baa", "bba", "bbb", "aba", "aab"]], 3]
+          ]
+        },
+        {
+          "id": 60,
+          "title": "Burst balloons",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "nums",
+          "task": "Burst all balloons in the best possible order. Bursting a balloon earns its current left neighbor × its own value × its current right neighbor. Missing neighbors have value 1. Remaining balloons close the gap. Return the maximum total.",
+          "constraints": "0 to 150 balloons with integer values from 0 to 100. Target O(n³) time or better.",
+          "why": "Burst 1 first for 15 coins, then 3 for 15 more, then 5 for 5. Total 35.",
+          "hint": "Try choosing the last balloon in a range. Which neighbors will it have at that moment?",
+          "idea": "Pad both ends with 1. Define dp[left][right] over the open interval. The final balloon earns a product with both fixed boundaries, splitting the other work into independent smaller intervals. Fill by increasing interval length. O(n³) time and O(n²) space.",
+          "followUp": "Why does choosing the first balloon make the two resulting sides dependent?",
+          "body": "    a = [1] + nums + [1]\n    n = len(a)\n    dp = [[0] * n for _ in range(n)]\n    for gap in range(2, n):\n        for left in range(n - gap):\n            right = left + gap\n            for k in range(left + 1, right):\n                coins = a[left] * a[k] * a[right]\n                score = dp[left][k] + coins + dp[k][right]\n                dp[left][right] = max(dp[left][right], score)\n    return dp[0][-1]",
+          "cases": [
+            [[[3, 1, 5]], 35],
+            [[[3, 1, 5, 8]], 167],
+            [[[]], 0],
+            [[[8]], 8],
+            [[[0, 5]], 5],
+            [[[1, 1, 1]], 3],
+            [[[2, 2]], 6]
+          ]
+        },
+        {
+          "id": 61,
+          "title": "Pattern matching",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "text, pattern",
+          "task": "Implement a full-string matcher. A dot matches exactly one letter. A star repeats the preceding letter or dot zero or more times. Return True or False. Use your own algorithm without regular expression libraries.",
+          "constraints": "Both strings have at most 250 characters. Text contains lowercase letters. Patterns contain lowercase letters, dots and stars. A star always follows a letter or dot. Aim for polynomial time.",
+          "why": "The c can repeat zero times, the a twice, and the final b once. All characters are consumed.",
+          "hint": "At a starred token, either skip the whole token or consume one matching letter and keep the same token available.",
+          "idea": "Tabulate prefix matches. A star can skip the preceding atom and itself, or use the current letter and keep the pattern unchanged. Initialize the empty text row too. O((n + 1)(m + 1)) time and space.",
+          "followUp": "Can you reduce the memory to two rows while preserving the empty-string cases?",
+          "body": "    n, m = len(text), len(pattern)\n    dp = [[False] * (m + 1) for _ in range(n + 1)]\n    dp[0][0] = True\n    for i in range(n + 1):\n        for j in range(1, m + 1):\n            atom = pattern[j-1]\n            if atom == \"*\":\n                dp[i][j] = dp[i][j-2]\n                if i and pattern[j-2] in (\".\", text[i-1]):\n                    dp[i][j] |= dp[i-1][j]\n            elif i and atom in (\".\", text[i-1]):\n                dp[i][j] = dp[i-1][j-1]\n    return dp[n][m]",
+          "cases": [
+            [["aab", "c*a*b"], true],
+            [["", "a*b*"], true],
+            [["", ""], true],
+            [["x", ""], false],
+            [["ab", ".*c"], false],
+            [["ab", ".*"], true],
+            [["aaa", "a*a"], true],
+            [["aa", "a"], false],
+            [["mississippi", "mis*is*p*."], false],
+            [["", "."], false]
+          ]
+        },
+        {
+          "id": 62,
+          "title": "Median of two arrays",
+          "difficulty": "Hard",
+          "minutes": 45,
+          "params": "a, b",
+          "task": "Return the median of two ascending integer arrays combined. For an even total length, return the mean of the two center values. Do not merge the arrays or scan them linearly.",
+          "constraints": "Either array may be empty. Total length is 1 to 200,000. Target O(log(min(m, n) + 2)) time and O(1) extra space.",
+          "why": "The combined order is 1, 2, 3, 4. The mean of the central pair is 2.5.",
+          "hint": "Partition both arrays so that the left side has half the values, rounded up. Only one cut needs to be guessed.",
+          "idea": "Search the shorter array for a cut. Derive the other cut from the required left size. If either left boundary exceeds the opposite right boundary, move the cut accordingly. Treat missing values as infinities. O(log(min(m,n) + 2)) time and O(1) extra space.",
+          "followUp": "What changes if the interviewer asks for the kth smallest element instead?",
+          "body": "    if len(a) > len(b):\n        a, b = b, a\n    m, n = len(a), len(b)\n    lo, hi = 0, m\n    while lo <= hi:\n        i = (lo + hi) // 2\n        j = (m + n + 1) // 2 - i\n        al = a[i-1] if i else float(\"-inf\")\n        ar = a[i] if i < m else float(\"inf\")\n        bl = b[j-1] if j else float(\"-inf\")\n        br = b[j] if j < n else float(\"inf\")\n        if al > br:\n            hi = i - 1\n        elif bl > ar:\n            lo = i + 1\n        elif (m + n) % 2:\n            return max(al, bl)\n        else:\n            return (max(al, bl) + min(ar, br)) / 2",
+          "cases": [
+            [
+              [
+                [1, 3],
+                [2, 4]
+              ],
+              2.5
+            ],
+            [[[], [1]], 1],
+            [[[1, 2], []], 1.5],
+            [[[1, 3], [2]], 2],
+            [
+              [
+                [0, 0],
+                [0, 0]
+              ],
+              0
+            ],
+            [
+              [
+                [-5, -3],
+                [-2, -1]
+              ],
+              -2.5
+            ],
+            [[[1, 2, 3, 4, 5], [10]], 3.5],
+            [
+              [
+                [9, 10],
+                [1, 2, 3]
+              ],
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

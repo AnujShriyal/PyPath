@@ -20,6 +20,7 @@ vm.runInNewContext(read('public/workers/python.js'), context)
 async function test() {
   for (const {
     title,
+    samples,
     scaffold: starter,
     expected,
     rule,
@@ -28,13 +29,33 @@ async function test() {
     result: display,
     why,
   } of lessons) {
-    assert.ok(why && solution && example, title)
-    await context.onmessage({ data: { code: example } })
-    assert.equal(
-      context.result.output,
-      display,
-      title + JSON.stringify(context.result),
-    )
+    if (samples) {
+      for (const { call, answer } of samples) {
+        const code =
+          solution +
+          '\nimport json\nv = ' +
+          call +
+          '\nprint(v if type(v) is bool else json.dumps(v,separators=(",",":")))'
+        await context.onmessage({ data: { code } })
+        assert.equal(context.result.output, answer, title)
+      }
+      await context.onmessage({
+        data: { code: 'def solve(*args): return ' + samples[0].answer, rule },
+      })
+      assert.equal(
+        context.result.valid,
+        false,
+        title + ' must reject hardcoded sample answers',
+      )
+    } else {
+      assert.ok(why && solution && example, title)
+      await context.onmessage({ data: { code: example } })
+      assert.equal(
+        context.result.output,
+        display,
+        title + JSON.stringify(context.result),
+      )
+    }
     await context.onmessage({ data: { code: solution, rule } })
     assert.equal(
       context.result.valid,

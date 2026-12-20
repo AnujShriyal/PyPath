@@ -50,7 +50,15 @@ function Library({ notes }) {
   const query = search.trim().toLowerCase()
   const results = tracks.map((t) => {
     const matches = t.lessons.filter((l) =>
-      [l.title, l.idea, l.category, t.title, t.description]
+      [
+        l.title,
+        l.idea,
+        l.difficulty,
+        l.task,
+        l.category,
+        t.title,
+        t.description,
+      ]
         .join(' ')
         .toLowerCase()
         .includes(query),
@@ -68,7 +76,7 @@ function Library({ notes }) {
           <a key={l.id} href={'#/learn/' + (l.id + 1)}>
             <span>{notes[l.id] ? '✓' : number(l.id)}</span>
             {l.title}
-            <small>{l.category}</small>
+            <small>{l.difficulty || l.category}</small>
           </a>
         ))}
       </details>
@@ -83,7 +91,7 @@ function Library({ notes }) {
           <input
             id="search"
             type="search"
-            placeholder="Search Python & DSA"
+            placeholder="Search lessons or difficulty"
             aria-label="Search lessons"
             value={search}
             onChange={(e) => setSearch(e.target.value)}

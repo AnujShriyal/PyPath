@@ -13,7 +13,9 @@ import CodeInput from './CodeInput'
 function Feedback({ result, lesson, done }) {
   if (result?.output === undefined) return null
   const message = result.passed
-    ? 'Correct! ' +
+    ? (lesson.caseCount
+        ? 'All ' + lesson.caseCount + ' tests passed! '
+        : 'Correct! ') +
       (done
         ? 'Your notes are up to date.'
         : 'Complete the lesson to save your notes.')
@@ -162,6 +164,7 @@ export default function Editor({ data, setData, lesson, onFinish, children }) {
             {lesson.hint}
             <details>
               <summary>View worked solution</summary>
+              {lesson.difficulty && <p>{lesson.idea}</p>}
               <pre>{lesson.solution}</pre>
             </details>
           </div>

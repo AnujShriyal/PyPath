@@ -83,3 +83,16 @@
     font-size: 13px;
   }
 }
+
+.interview summary {
+  padding: 16px 0 0;
+  color: var(--purple);
+  font-size: 15px;
+}
+.interview .demo pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.interview .demo {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}

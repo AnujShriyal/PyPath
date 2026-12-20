@@ -18,6 +18,45 @@ import FormattedText from '../components/FormattedText'
 function Instructions({ lesson, useStarter }) {
   const { idea, example, result, why, task, scaffold, expected } = lesson
   const lines = scaffold.split('\n')
+  if (lesson.difficulty)
+    return (
+      <section className="practice interview">
+        <h2>
+          <PencilLine />
+          Interview problem
+        </h2>
+        <p>{task}</p>
+        <p>
+          <b>Constraints</b> {lesson.constraints}
+        </p>
+        {lesson.samples.map(({ call, answer }, i) => (
+          <div className="demo" key={call}>
+            <div>
+              <strong>Example {i + 1}</strong>
+              <pre>{call}</pre>
+            </div>
+            <div>
+              <strong>Return value</strong>
+              <pre>{answer}</pre>
+            </div>
+          </div>
+        ))}
+        <p>{why}</p>
+        <pre>{lines[0]}</pre>
+        <p>
+          Write the function and return your result. Run code calls it on{' '}
+          {lesson.caseCount} inputs. No print statement is needed.
+        </p>
+        <button id="scaffold" onClick={useStarter}>
+          <ListPlus />
+          Use starter code
+        </button>
+        <details>
+          <summary>Interviewer follow-up</summary>
+          <p>{lesson.followUp}</p>
+        </details>
+      </section>
+    )
   return (
     <>
       <div className="intro">
@@ -107,9 +146,11 @@ export default function Learn({ lesson, data, setData }) {
         </button>
         <div className="hero">
           <div>
-            <strong>Lesson {number(id)}</strong>
+            <strong>
+              {lesson.difficulty || 'Lesson'} {number(id)}
+            </strong>
             <Clock3 />
-            {id < 5 ? 5 : id < 15 ? 8 : 12} min
+            {lesson.minutes ?? (id < 5 ? 5 : id < 15 ? 8 : 12)} min
           </div>
           <h1>{title}</h1>
         </div>
