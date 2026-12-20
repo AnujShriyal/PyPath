@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 180">
+<defs><linearGradient id="fade"><stop stop-color="#ece8ff"/><stop offset=".65" stop-color="#ece8ff" stop-opacity="0"/></linearGradient></defs>
+<circle cx="314" cy="88" r="73" fill="#f5f2ff"/>
+<path fill="#fff" d="M70 66q2-10 15-10q13-34 39-8q18-1 20 11q11 0 13 7zm265-17q0-8 12-10q10-23 29-7q12-3 16 10q11 1 11 7z"/>
+<path fill="#d1c7ff" d="M0 146Q60 132 119 90T265 120Q360 80 410 74V180H0"/>
+<path fill="#b9a9fa" d="M0 160Q90 82 205 125T410 93V180H0"/>
+<path fill="#a391ef" d="M0 173Q102 123 200 152T410 120V180H0"/>
+<path fill="url(#fade)" d="M0 0H250V180H0z"/>
+<g fill="#876ce9"><path d="M136 180Q83 130 113 136Q72 75 136 132Q141 89 166 180M360 180Q350 90 373 123Q423 62 394 132Q424 102 410 180"/></g>
+<path fill="#6e54c8" d="M80 180q-35-28 8-15q-8-27 27-4q-5-16 31 19m223 0q41-51 29-18l12-6v24"/>
+<g stroke="#292342" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fff" d="M321 164Q350 139 317 108Q330 56 288 43Q229 28 219 81Q213 109 235 121Q209 140 218 169L321 172Z"/>
+<path fill="#ffab38" d="M238 91Q218 97 202 92Q197 103 227 109Q247 109 250 99Z"/>
+<ellipse cx="253" cy="85" rx="3.4" ry="5" fill="#292342"/><ellipse cx="225" cy="83" rx="2.4" ry="4" fill="#292342"/>
+<ellipse cx="267" cy="98" rx="9" ry="5" fill="#ffb6b1" stroke="none"/>
+<path fill="#8f71ff" d="M223 67C235 5 337 16 320 90L308 92C324 32 251 18 223 67Z"/>
+<rect x="291" y="72" width="37" height="46" rx="17" fill="#6547c8"/><rect x="289" y="72" width="30" height="46" rx="15" fill="#a78bff"/>
+<path d="M296 91q0-8 7-11" fill="none" stroke="#e2d9ff"/>
+<path d="M304 142q-15 23-50 17q-10-9 5-16l21-9" fill="white"/>
+<path fill="#c1b3ff" d="M139 108Q137 101 145 101H226Q232 101 234 108L251 161H155Z"/>
+<path fill="#eeeaff" d="M154 160H278Q280 170 269 170H163Q155 169 154 160Z"/>
+<path stroke="white" stroke-width="3" fill="none" d="M188 127l-6 5 8 5m10-10 8 5-6 5m-6-12-2 14"/>
+<path d="M115 170H363"/>
+</g>
+<g fill="#7954e7"><path d="M173 33q2 11 11 12-9 2-11 12-2-10-11-12 9-1 11-12M349 77q2 9 9 10-7 1-9 10-2-9-9-10 7-1 9-10M133 77l3 5 5 2-5 2-3 6-2-6-5-2 5-2Z"/>
+<circle cx="193" cy="73" r="3"/><circle cx="335" cy="36" r="3"/></g></svg>
