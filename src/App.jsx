@@ -5,6 +5,7 @@ import Learn from './pages/Learn'
 import Notes from './pages/Notes'
 import Leaderboard from './pages/Leaderboard'
 import Editor from './components/Editor'
+import Account from './components/Account'
 import { load } from './utils/progress'
 import { useAccount, useSave } from './hooks/useAccount'
 import { useScores } from './hooks/useScores'
@@ -12,10 +13,44 @@ import { lessons } from './data/curriculum'
 
 export default function App() {
   const session = useAccount()
+  if (session && new URLSearchParams(location.search).has('signin'))
+    return <SignIn session={session} />
   return session ? (
     <Workspace session={session} />
   ) : (
     <main role="status">Loading PyPath…</main>
+  )
+}
+function SignIn({ session }) {
+  useEffect(() => {
+    document.title = 'Sign in · PyPath'
+  }, [])
+  const [guest] = useState(load)
+  return (
+    <main className="signInPage">
+      <article>
+        <a className="brand" href="./">
+          <img src="./images/duck.svg" alt="" />
+          Py<span>Path</span>
+        </a>
+        {session.account ? (
+          <>
+            <h1>You’re signed in</h1>
+            <p>
+              Return to your original tab to keep learning. You can close this
+              tab.
+            </p>
+            <a href="./">Go to PyPath</a>
+          </>
+        ) : (
+          <>
+            <h1>Sign in to PyPath</h1>
+            <Account session={session} data={guest} />
+            <a href="./">Continue as a guest</a>
+          </>
+        )}
+      </article>
+    </main>
   )
 }
 function Workspace({ session }) {

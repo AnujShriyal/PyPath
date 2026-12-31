@@ -6,6 +6,7 @@ import {
   NotebookPen,
   Trophy,
   Flame,
+  UserRound,
 } from 'lucide-react'
 import { NameDialog } from './Dialog'
 import Account from './Account'
@@ -21,6 +22,7 @@ export const routes = {
 export default function Header({ page, data, setData, session, sync }) {
   const [open, setOpen] = useState(false)
   const days = streak(data.days)
+  const canSignIn = !session.account && session.clientId
   return (
     <header>
       <div className="bar">
@@ -50,17 +52,24 @@ export default function Header({ page, data, setData, session, sync }) {
             <Flame />
             {days} day streak
           </span>
+          {canSignIn && (
+            <a
+              className="signInLink"
+              href="?signin=1"
+              target="_blank"
+              rel="noopener"
+              title="Sign in in a new tab"
+            >
+              Sign in
+            </a>
+          )}
           <button
             id="profile"
-            className={session.account ? '' : 'guest'}
+            aria-label="Profile and progress"
             title="Profile and progress"
             onClick={() => setOpen(true)}
           >
-            {session.account
-              ? data.name[0].toUpperCase()
-              : session.clientId
-                ? 'Sign in'
-                : 'Guest'}
+            {session.account ? data.name[0].toUpperCase() : <UserRound />}
           </button>
         </div>
       </div>
@@ -70,7 +79,16 @@ export default function Header({ page, data, setData, session, sync }) {
           onClose={() => setOpen(false)}
           onSave={(name) => setData((prev) => ({ ...prev, name }))}
         >
-          <Account session={session} data={data} sync={sync} />
+          {canSignIn ? (
+            <p>
+              Your guest work stays in this browser.{' '}
+              <a href="?signin=1" target="_blank" rel="noopener">
+                Sign in in a new tab
+              </a>
+            </p>
+          ) : (
+            <Account session={session} data={data} sync={sync} />
+          )}
           <p>
             {count(data)} of {lessons.length} lessons complete · {days} day
             streak

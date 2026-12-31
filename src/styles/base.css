@@ -694,7 +694,14 @@ input,
     font-size: 16px;
   }
 }
-#profile.guest {
+.signInLink {
+  display: flex;
+  align-items: center;
+  color: #6943d0;
+  background: #eae3ff;
+  height: 38px;
+  white-space: nowrap;
+  text-decoration: none;
   width: auto;
   padding: 0 15px;
   border-radius: 22px;
@@ -753,12 +760,58 @@ header dialog p {
   pointer-events: none;
   font-size: 14px;
 }
-header dialog .googleHelp {
-  margin: 6px 0 0;
-  font-size: 13px;
-  line-height: 1.4;
-  min-height: 2.8em;
-  color: var(--muted);
+#profile svg {
+  fill: none;
+  color: inherit;
+}
+.signInPage {
+  justify-content: center;
+  margin: clamp(24px, 10vh, 100px) auto;
+}
+.signInPage article {
+  max-width: 480px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 5vw, 34px);
+}
+.signInPage .brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 26px;
+}
+.signInPage h1 {
+  font-size: 30px;
+}
+.signInPage article > a:last-child {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--purple);
+  font-size: 15px;
+  font-weight: 600;
+}
+.signInLink:hover {
+  background: #dfd4ff;
+}
+@media (max-width: 1150px) {
+  .user span {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  nav svg {
+    display: none;
+  }
+  .user {
+    gap: 8px;
+  }
+}
+@media (max-width: 800px) and (min-width: 731px) {
+  nav button {
+    font-size: 14px;
+  }
 }
 .syncError {
   display: flex;

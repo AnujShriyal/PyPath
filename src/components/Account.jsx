@@ -43,7 +43,6 @@ export default function Account({ session, data, sync }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [clicked, setClicked] = useState(false)
   const [attempt, setAttempt] = useState(0)
   async function logout() {
     setBusy(true)
@@ -62,9 +61,7 @@ export default function Account({ session, data, sync }) {
     let observer
     setLoading(true)
     setError('')
-    setClicked(false)
     receive = async (credential) => {
-      setClicked(false)
       setBusy(true)
       setError('')
       try {
@@ -110,7 +107,6 @@ export default function Account({ session, data, sync }) {
           host.replaceChildren()
           id.renderButton(host, {
             width,
-            click_listener: () => setClicked(true),
             theme: 'outline',
             size: 'large',
             text: 'signin_with',
@@ -174,11 +170,6 @@ export default function Account({ session, data, sync }) {
             )}
             {busy && <span role="status">Signing in…</span>}
           </div>
-          <p className="googleHelp" role="status">
-            {clicked && !busy
-              ? 'No window? Allow pop-ups for PyPath and try again.'
-              : 'Choose your Google account to continue.'}
-          </p>
           {['localhost', '127.0.0.1'].includes(location.hostname) && (
             <p>
               Local sign-in requires Google authorization for{' '}
