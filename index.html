@@ -3,6 +3,27 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // Apply the saved appearance before the first paint.
+      try {
+        const theme = localStorage.getItem('pypath-theme')
+        if (theme === 'dark' || theme === 'light')
+          document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: light-dark(#f9f9fc, #11121c);
+        background: var(--page);
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+    </style>
     <title>PyPath • Learn Python</title>
     <link rel="icon" href="./images/duck.svg" />
   </head>

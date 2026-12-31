@@ -1,6 +1,6 @@
 .demo,
 .practice {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
   margin: 16px 0;
@@ -15,9 +15,9 @@
   min-width: 0;
 }
 .demo > div + div {
-  background: #f1f8f5;
-  border-left: 1px solid #e2eee6;
-  color: #245a48;
+  background: light-dark(#f1f8f5, #182e30);
+  border-left: 1px solid light-dark(#e2eee6, #314748);
+  color: light-dark(#245a48, #b0f1d9);
 }
 .demo strong,
 .expected b {
@@ -27,7 +27,7 @@
   margin-bottom: 7px;
 }
 .demo > div + div strong {
-  color: #227157;
+  color: light-dark(#227157, #7ddbb9);
 }
 .demo pre,
 .practice pre {
@@ -44,7 +44,7 @@
 }
 .practice > pre {
   margin-top: 9px;
-  background: #f6f5fb;
+  background: light-dark(#f6f5fb, #13141f);
   padding: 10px;
   border-radius: 8px;
 }
@@ -130,11 +130,11 @@
 .stepLinks a {
   font-size: 14px;
   padding: 7px 10px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 8px;
 }
 .stepLinks [aria-current] {
-  background: var(--purple);
+  background: var(--primary);
   color: white;
 }
 .project-guide summary,
@@ -150,7 +150,7 @@
 }
 .project-guide details pre,
 .preview details pre {
-  background: #202132;
+  background: light-dark(#202132, #151622);
   color: white;
   padding: 14px;
   border-radius: 10px;
@@ -233,7 +233,7 @@
   margin-top: 12px;
 }
 #reveal {
-  color: #605879;
+  color: light-dark(#605879, #cfc8ec);
   padding: 8px;
 }
 #reveal svg,
@@ -278,12 +278,12 @@
 .quick-check {
   margin: 18px 0 4px;
   border-left: 4px solid #a795f6;
-  background: #f0edff;
+  background: light-dark(#f0edff, #2b2645);
   padding: 16px 20px;
   border-radius: 0 12px 12px 0;
 }
 .quick-check strong {
-  color: #5436af;
+  color: light-dark(#5436af, #cbb7ff);
   font-size: 15px;
 }
 .quick-check p {
@@ -291,7 +291,7 @@
 }
 .quick-check details summary {
   font-size: 16px;
-  color: #5f3dc5;
+  color: light-dark(#5f3dc5, #c7afff);
   padding: 10px 0 0;
 }
 #tip,

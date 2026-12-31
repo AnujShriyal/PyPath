@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { NameDialog } from './Dialog'
 import Account from './Account'
+import ThemePicker from './ThemePicker'
 import { lessons } from '../data/curriculum'
 import { count, streak } from '../utils/progress'
 export const routes = {
@@ -52,6 +53,7 @@ export default function Header({ page, data, setData, session, sync }) {
             <Flame />
             {days} day streak
           </span>
+          <ThemePicker />
           {canSignIn && (
             <a
               className="signInLink"

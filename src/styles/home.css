@@ -2,7 +2,8 @@
   width: 100%;
 }
 .welcome {
-  background: #ece8ff url(/images/scene.svg) right bottom/auto 100% no-repeat;
+  background: light-dark(#ece8ff, #282443) url(/images/scene.svg) right
+    bottom/auto 100% no-repeat;
   padding: 38px 42px;
   border-radius: 24px;
 }
@@ -36,7 +37,7 @@ small {
 }
 .path,
 #catalog details {
-  background: white;
+  background: var(--surface);
   border-radius: 17px;
   border: 1px solid var(--line);
 }
@@ -51,20 +52,20 @@ a {
   transition:
     transform 0.2s,
     border-color 0.2s;
-  --accent: #7549e6;
-  --pale: #eee9ff;
+  --accent: light-dark(#7549e6, #bfa6ff);
+  --pale: light-dark(#eee9ff, #393059);
 }
 .path:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
 }
 .path:nth-child(2) {
-  --accent: #168469;
-  --pale: #ddf7ed;
+  --accent: light-dark(#168469, #6fe0bc);
+  --pale: light-dark(#ddf7ed, #193e37);
 }
 .path:nth-child(3) {
-  --accent: #2c70c0;
-  --pale: #e4f0ff;
+  --accent: light-dark(#2c70c0, #8cc5ff);
+  --pale: light-dark(#e4f0ff, #233957);
 }
 .badge,
 .meta,
@@ -159,7 +160,7 @@ summary small {
 #catalog a:hover,
 summary:hover {
   color: var(--purple);
-  background: #faf8ff;
+  background: light-dark(#faf8ff, #2c2940);
 }
 #catalog a span {
   width: 30px;
@@ -180,7 +181,7 @@ summary:hover {
   overflow-wrap: anywhere;
 }
 #solution pre {
-  background: #202132;
+  background: light-dark(#202132, #151622);
   color: white;
   border-radius: 10px;
   padding: 15px;
@@ -300,6 +301,6 @@ nav {
 }
 
 .path:nth-child(4) {
-  --accent: #a65b07;
-  --pale: #fff1d9;
+  --accent: light-dark(#a65b07, #ffc477);
+  --pale: light-dark(#fff1d9, #49331d);
 }

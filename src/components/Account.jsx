@@ -58,7 +58,7 @@ export default function Account({ session, data, sync }) {
   useEffect(() => {
     if (account || !clientId) return
     let active = true
-    let observer
+    let stopObserving
     setLoading(true)
     setError('')
     receive = async (credential) => {
@@ -99,22 +99,37 @@ export default function Account({ session, data, sync }) {
       .then((id) => {
         if (!active) return
         const host = slot.current
-        let previousWidth = 0
-        observer = new ResizeObserver(([entry]) => {
-          const width = Math.min(400, Math.floor(entry.contentRect.width))
-          if (!active || !width || width === previousWidth) return
-          previousWidth = width
+        const system = window.matchMedia('(prefers-color-scheme: dark)')
+        let previous
+        function render() {
+          const width = Math.min(
+            400,
+            Math.floor(host.getBoundingClientRect().width),
+          )
+          const mode = document.documentElement.dataset.theme
+          const dark = mode ? mode === 'dark' : system.matches
+          const theme = dark ? 'filled_black' : 'outline'
+          if (!active || !width || previous === theme + width) return
+          previous = theme + width
           host.replaceChildren()
           id.renderButton(host, {
             width,
-            theme: 'outline',
+            theme,
             size: 'large',
             text: 'signin_with',
             shape: 'pill',
           })
           setLoading(false)
-        })
+        }
+        const observer = new ResizeObserver(render)
         observer.observe(host)
+        system.addEventListener('change', render)
+        window.addEventListener('pypath-theme-change', render)
+        stopObserving = () => {
+          observer.disconnect()
+          system.removeEventListener('change', render)
+          window.removeEventListener('pypath-theme-change', render)
+        }
       })
       .catch(
         () =>
@@ -125,7 +140,7 @@ export default function Account({ session, data, sync }) {
       )
     return () => {
       active = false
-      observer?.disconnect()
+      stopObserving?.()
       receive = null
     }
   }, [clientId, account, data, browserOnly, attempt])

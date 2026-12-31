@@ -1,4 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 180">
+<style>
+@media (prefers-color-scheme: dark) {
+  #fade stop { stop-color: #282443 }
+  circle[fill="#f5f2ff"] { fill: #453970 }
+  svg > path[fill="#fff"] { fill: #514878 }
+  path[fill="#d1c7ff"] { fill: #473e76 }
+  path[fill="#b9a9fa"] { fill: #63529c }
+  path[fill="#a391ef"] { fill: #514187 }
+  g[fill="#876ce9"] { fill: #362967 }
+  path[fill="#6e54c8"] { fill: #271f53 }
+  g[fill="#7954e7"] { fill: #ffda91 }
+}
+</style>
 <defs><linearGradient id="fade"><stop stop-color="#ece8ff"/><stop offset=".65" stop-color="#ece8ff" stop-opacity="0"/></linearGradient></defs>
 <circle cx="314" cy="88" r="73" fill="#f5f2ff"/>
 <path fill="#fff" d="M70 66q2-10 15-10q13-34 39-8q18-1 20 11q11 0 13 7zm265-17q0-8 12-10q10-23 29-7q12-3 16 10q11 1 11 7z"/>

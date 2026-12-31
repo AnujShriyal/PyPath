@@ -6,6 +6,7 @@ import Notes from './pages/Notes'
 import Leaderboard from './pages/Leaderboard'
 import Editor from './components/Editor'
 import Account from './components/Account'
+import ThemePicker from './components/ThemePicker'
 import { load } from './utils/progress'
 import { useAccount, useSave } from './hooks/useAccount'
 import { useScores } from './hooks/useScores'
@@ -29,6 +30,7 @@ function SignIn({ session }) {
   return (
     <main className="signInPage">
       <article>
+        <ThemePicker />
         <a className="brand" href="./">
           <img src="./images/duck.svg" alt="" />
           Py<span>Path</span>

@@ -30,25 +30,25 @@
 .standings,
 .awards,
 .level {
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 24px;
 }
 .level {
-  background: #ede8ff;
-  border-color: #e2daff;
-  color: #6045a5;
+  background: light-dark(#ede8ff, #2e2849);
+  border-color: light-dark(#e2daff, #473c69);
+  color: light-dark(#6045a5, #d2c6ff);
   font-size: 15px;
 }
 .level div {
   font-size: 20px;
   font-weight: 750;
-  color: #5131b5;
+  color: light-dark(#5131b5, #e2d9ff);
 }
 .level svg {
-  fill: #8456f6;
-  color: #8456f6;
+  fill: light-dark(#8456f6, #bc9bff);
+  color: light-dark(#8456f6, #bc9bff);
 }
 .level b,
 .rankRow b:last-child,
@@ -59,7 +59,7 @@
   margin: 16px 0 10px;
 }
 .level progress::-webkit-progress-bar {
-  background: #dcd3f8;
+  background: light-dark(#dcd3f8, #504771);
 }
 .awards {
   margin-top: 18px;
@@ -74,8 +74,8 @@
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: #f1f1f6;
-  color: #858597;
+  background: light-dark(#f1f1f6, #303144);
+  color: light-dark(#858597, #b4b6ce);
   width: 42px;
   height: 42px;
   flex: none;
@@ -86,15 +86,15 @@
   margin-top: 3px;
 }
 .won span {
-  color: #c57a05;
-  background: #fff0d3;
+  color: light-dark(#c57a05, #ffc570);
+  background: light-dark(#fff0d3, #46341f);
 }
 .won > svg {
-  color: #219977;
+  color: light-dark(#219977, #6cdeb3);
   margin-left: auto;
 }
 .tabs {
-  background: #f3f2f8;
+  background: light-dark(#f3f2f8, #11131f);
   border-radius: 12px;
   padding: 5px;
   gap: 0;
@@ -103,11 +103,11 @@
   flex: 1;
   justify-content: center;
   border-radius: 9px;
-  color: #65637a;
+  color: light-dark(#65637a, #bdbbd2);
   padding: 10px 0;
 }
 .tabs [aria-pressed='true'] {
-  background: white;
+  background: var(--surface);
   color: var(--purple);
   box-shadow: 0 1px 6px #15133612;
 }
@@ -151,15 +151,15 @@
 }
 .rankRow span {
   border-radius: 50%;
-  background: #ebe7ff;
-  color: #6544cd;
+  background: light-dark(#ebe7ff, #393157);
+  color: light-dark(#6544cd, #ccbaff);
   font-weight: 700;
   width: 35px;
   height: 35px;
 }
 .mine {
-  background: #f5f2ff;
-  color: #5b37be;
+  background: light-dark(#f5f2ff, #302b48);
+  color: light-dark(#5b37be, #d2c2ff);
   border-radius: 10px;
 }
 .noRanks {
@@ -173,8 +173,8 @@
   width: 68px;
   height: 68px;
   padding: 16px;
-  background: #fff0d3;
-  color: #d58a0e;
+  background: light-dark(#fff0d3, #46341f);
+  color: light-dark(#d58a0e, #ffca73);
   margin: 0 auto 18px;
   border-radius: 22px;
 }
