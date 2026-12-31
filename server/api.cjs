@@ -1,7 +1,7 @@
 const { sqlite } = require('./storage.cjs')
 const { randomUUID, createHash } = require('node:crypto')
 const { OAuth2Client } = require('google-auth-library')
-const { lessons } = require('../src/data/curriculum.js')
+const { lessons } = require('./lessons.cjs')
 const createScores = require('./scores.cjs')
 
 const lifetime = 7 * 86400

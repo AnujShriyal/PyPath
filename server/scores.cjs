@@ -1,6 +1,6 @@
 const { sqlite } = require('./storage.cjs')
 const { randomUUID } = require('node:crypto')
-const { lessons, tracks } = require('../src/data/curriculum.js')
+const { lessons, tracks } = require('./lessons.cjs')
 const total = lessons.length,
   dsa = tracks[2].start
 
