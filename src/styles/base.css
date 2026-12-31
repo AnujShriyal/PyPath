@@ -735,6 +735,31 @@ header dialog p {
 .account [role='alert'] {
   color: #962e34;
 }
+.googleSignIn {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 46px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.googleSlot {
+  width: 100%;
+  min-width: 0;
+}
+.googleSignIn > span {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  font-size: 14px;
+}
+header dialog .googleHelp {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 2.8em;
+  color: var(--muted);
+}
 .syncError {
   display: flex;
   justify-content: center;
