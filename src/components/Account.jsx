@@ -21,7 +21,6 @@ function googleButton(clientId) {
         if (!id) return script.onerror()
         id.initialize({
           client_id: clientId,
-          use_fedcm_for_button: true,
           callback: (response) => receive?.(response.credential),
         })
         resolve(id)
