@@ -117,34 +117,9 @@ nav button {
 .user span {
   gap: 7px;
 }
-.themePicker {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: none;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: var(--muted);
-}
-.themePicker:is(:hover, :focus-within) {
-  color: var(--purple);
-  background: light-dark(#f3efff, #34304b);
-}
-.themePicker:focus-within,
 :focus-visible {
   outline: 2px solid var(--purple);
   outline-offset: 3px;
-}
-.themePicker select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font: 16px DM;
 }
 .signInPage .themePicker {
   float: right;
