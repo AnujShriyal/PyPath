@@ -14,13 +14,18 @@
           "idea": "Python is a programming language. You write instructions, and Python follows them. The |print()| function displays a message on the screen.",
           "example": "print(\"Good morning!\")",
           "result": "Good morning!",
-          "why": "Type |print| in lowercase. Put the message in matching quotes inside the parentheses. The quotes tell Python where the text starts and ends. Only the text inside them appears in the output.",
+          "why": "Type |print| in lowercase. Put the message in matching quotes inside the parentheses, like |print('Hi')|. The quotes tell Python where the text starts and ends. Only the text inside them appears in the output.",
           "task": "Write one line that prints |Hello, World!| exactly. Then choose Run code.",
           "scaffold": "",
           "expected": "Hello, World!",
           "hint": "Start with print( and put the greeting in double quotes. Close the parenthesis after the last quote.",
           "solution": "print(\"Hello, World!\")",
-          "rule": "Call:print"
+          "rule": "Call:print",
+          "context": "A function is a named action. The parentheses after |print| hold the information you want Python to display.",
+          "check": {
+            "question": "Does |print(\"Hi!\")| show the quotation marks?",
+            "answer": "It displays |Hi!|. The quotes mark the beginning and end of the text. The exclamation mark is inside the quotes, so it appears on screen."
+          }
         },
         {
           "id": 1,
@@ -34,7 +39,12 @@
           "expected": "Ada",
           "hint": "Use one equals sign to assign a value. Put the variable name inside print without quotes.",
           "solution": "name = \"Ada\"\nprint(name)",
-          "rule": "Assign:name"
+          "rule": "Assign:name",
+          "context": "Read an assignment from right to left. Python works out the value on the right first, then gives it the name on the left.",
+          "check": {
+            "question": "What happens if you assign |city = \"Delhi\"| before printing city?",
+            "answer": "The new assignment replaces the previous value. A later |print(city)| displays Delhi, while a line that ran earlier keeps its original output."
+          }
         },
         {
           "id": 2,
@@ -48,7 +58,12 @@
           "expected": "42",
           "hint": "Use the numbers 6 and 7 with an asterisk between them.",
           "solution": "print(6 * 7)",
-          "rule": "Mult"
+          "rule": "Mult",
+          "context": "A calculation such as |2 + 3| is an expression. Python works it out to produce one value that another instruction can use.",
+          "check": {
+            "question": "Why do |print(2 + 3)| and |print(\"2 + 3\")| give different results?",
+            "answer": "The first prints 5 because the plus sign performs addition. The second prints the five characters in the quoted text, including the spaces."
+          }
         },
         {
           "id": 3,
@@ -62,7 +77,12 @@
           "expected": "Hello Python",
           "hint": "Join three pieces in order — the first variable, a quoted space, then the second variable.",
           "solution": "first = \"Hello\"\nsecond = \"Python\"\nprint(first + \" \" + second)",
-          "rule": "Add"
+          "rule": "Add",
+          "context": "A string can contain letters, digits, punctuation or even a single space. Joining strings is useful when part of a message comes from a variable.",
+          "check": {
+            "question": "What does |\"2\" + \"3\"| produce?",
+            "answer": "The result is the string |\"23\"|. Both pieces are text, so Python places them side by side in the order given."
+          }
         },
         {
           "id": 4,
@@ -76,7 +96,12 @@
           "expected": "Ready",
           "hint": "Begin your explanation with #. Leave the print line outside the comment.",
           "solution": "# Setup has finished\nprint(\"Ready\")",
-          "rule": "comment"
+          "rule": "comment",
+          "context": "A useful comment explains why you made a choice. For example, you might explain why a program skips the first row of a file.",
+          "check": {
+            "question": "What does |print(\"Room #4\")| display?",
+            "answer": "It displays Room #4. Inside quotes, the hash sign is part of the message. Outside quotes, it starts a comment."
+          }
         }
       ]
     },
@@ -96,7 +121,12 @@
           "expected": "True",
           "hint": "Place the entire comparison between the parentheses of print.",
           "solution": "print(9 > 4)",
-          "rule": "Gt"
+          "rule": "Gt",
+          "context": "A Boolean is a yes-or-no value. You can save it in a variable and use it later to decide which instructions should run.",
+          "check": {
+            "question": "Is |5 > 5| true?",
+            "answer": "No. The result is |False| because the numbers are equal. To include equality, use |5 >= 5|."
+          }
         },
         {
           "id": 6,
@@ -110,7 +140,12 @@
           "expected": "You win!",
           "hint": "Use == in the condition, finish it with a colon, then indent the print line.",
           "solution": "score = 10\nif score == 10:\n    print(\"You win!\")",
-          "rule": "If"
+          "rule": "If",
+          "context": "A block is a group of lines that belong together. The colon announces the block and the spaces at the start of each line show which instructions belong to it.",
+          "check": {
+            "question": "If lives is 2, what does the example print?",
+            "answer": "It prints nothing because the condition is false. Python skips the indented line and continues with the first line outside the block, if one exists."
+          }
         },
         {
           "id": 7,
@@ -124,7 +159,12 @@
           "expected": "Stay dry",
           "hint": "Write if sunny: followed by an indented print. Move back to the left edge for else:.",
           "solution": "sunny = False\nif sunny:\n    print(\"Go outside\")\nelse:\n    print(\"Stay dry\")",
-          "rule": "else"
+          "rule": "else",
+          "context": "Use two branches when exactly one of two actions should happen. The second branch covers every case where the first condition fails.",
+          "check": {
+            "question": "What happens to a print line placed after both branches at the left edge?",
+            "answer": "It runs after either branch. Moving back to the left edge tells Python that the choice has ended."
+          }
         }
       ]
     },
@@ -144,7 +184,12 @@
           "expected": "blue",
           "hint": "Start counting at 0. The second color is at index 1.",
           "solution": "colors = [\"red\", \"blue\", \"green\"]\nprint(colors[1])",
-          "rule": "Subscript"
+          "rule": "Subscript",
+          "context": "A list keeps several related values under one name. An index tells Python which position you want to read, starting from zero.",
+          "check": {
+            "question": "Why does |pets[3]| fail for a three-item list?",
+            "answer": "The available positions are 0, 1 and 2. Asking for position 3 requests a fourth item and raises an IndexError."
+          }
         },
         {
           "id": 9,
@@ -158,7 +203,12 @@
           "expected": "3",
           "hint": "Call .append() on your list on its own line. Put len inside print on the next line.",
           "solution": "fruits = [\"apple\", \"plum\"]\nfruits.append(\"pear\")\nprint(len(fruits))",
-          "rule": "Call:append"
+          "rule": "Call:append",
+          "context": "A method is an action attached to an object. In |bag.append(\"pen\")| the list named bag is the object being changed.",
+          "check": {
+            "question": "Should you write |bag = bag.append(\"pen\")|?",
+            "answer": "No. The method updates the list directly and returns |None|. Assigning that result back to bag would lose the name pointing to your list."
+          }
         },
         {
           "id": 10,
@@ -172,7 +222,12 @@
           "expected": "cat\ndog\nfish",
           "hint": "Write for pet in pets: if your list is named pets. Indent the print and use pet without quotes.",
           "solution": "pets = [\"cat\", \"dog\", \"fish\"]\nfor pet in pets:\n    print(pet)",
-          "rule": "For"
+          "rule": "For",
+          "context": "A loop saves you from repeating the same instruction by hand. Adding another item to the list automatically gives the loop one more pass.",
+          "check": {
+            "question": "How many times does the loop body run for an empty list?",
+            "answer": "Zero times. There is no first item to assign to the loop variable, so Python moves on to the next instruction after the loop."
+          }
         },
         {
           "id": 11,
@@ -186,7 +241,12 @@
           "expected": "1\n2\n3\n4\n5",
           "hint": "The stop value must be one more than the last number you want.",
           "solution": "for n in range(1, 6):\n    print(n)",
-          "rule": "Call:range"
+          "rule": "Call:range",
+          "context": "Use range when you know the numbers you want to visit. With just one argument, counting begins at zero.",
+          "check": {
+            "question": "Which numbers does |range(4)| give a loop?",
+            "answer": "It gives 0, 1, 2 and 3. That makes four passes and matches the indexes of a list with four items."
+          }
         }
       ]
     },
@@ -206,7 +266,12 @@
           "expected": "Good morning!",
           "hint": "Use empty parentheses after the name in both the definition and the call.",
           "solution": "def greet():\n    print(\"Good morning!\")\n\ngreet()",
-          "rule": "Call:greet"
+          "rule": "Call:greet",
+          "context": "A function lets you give several instructions one name. You can change those instructions in one place even if many parts of the program call them.",
+          "check": {
+            "question": "What changes if you remove the last line of the example?",
+            "answer": "Python still creates the function, but nothing calls it. The message never appears."
+          }
         },
         {
           "id": 13,
@@ -220,7 +285,12 @@
           "expected": "Hi Ada\nHi Sam",
           "hint": "Inside the function, join the greeting and the parameter. Write both calls at the left edge.",
           "solution": "def greet(name):\n    print(\"Hi \" + name)\n\ngreet(\"Ada\")\ngreet(\"Sam\")",
-          "rule": "FunctionDef"
+          "rule": "FunctionDef",
+          "context": "The name in the definition is a parameter. The actual value you supply when calling the function is an argument.",
+          "check": {
+            "question": "Does changing the second call also change the first greeting?",
+            "answer": "No. Python gives each call its own local value for the parameter. The first call finishes before the next one starts."
+          }
         },
         {
           "id": 14,
@@ -234,7 +304,12 @@
           "expected": "16",
           "hint": "Multiply the parameter by 2 on the return line. Put the function call inside print.",
           "solution": "def double(n):\n    return n * 2\n\nprint(double(8))",
-          "rule": "Return"
+          "rule": "Return",
+          "context": "Use a return value when another part of your program needs the answer. Printing alone only shows a result to the person reading the screen.",
+          "check": {
+            "question": "What does |triple(2) + 1| evaluate to?",
+            "answer": "The function returns 6, then Python adds 1 to get 7. A function that only printed 6 would return None and the addition would fail."
+          }
         }
       ]
     },
@@ -254,7 +329,12 @@
           "expected": "23",
           "hint": "Set total to 0 before the loop. Use += inside it.",
           "solution": "prices = [8, 10, 5]\ntotal = 0\nfor price in prices:\n    total += price\nprint(total)",
-          "rule": "For"
+          "rule": "For",
+          "context": "A running total remembers the work already done. Each pass takes the previous value, adds the current item and stores the result for the next pass.",
+          "check": {
+            "question": "What goes wrong if you set the total to zero inside the loop?",
+            "answer": "Every pass throws away the earlier amounts. After the last pass the total contains only the last item."
+          }
         },
         {
           "id": 16,
@@ -268,7 +348,12 @@
           "expected": "Even\nOdd",
           "hint": "Check the remainder after dividing by 2. Start the two print calls outside the function.",
           "solution": "def label(n):\n    if n % 2 == 0:\n        return \"Even\"\n    return \"Odd\"\n\nprint(label(4))\nprint(label(7))",
-          "rule": "Mod"
+          "rule": "Mod",
+          "context": "A remainder tells you how much is left after making equal groups. For example, seven objects make two full groups of three with one object left over.",
+          "check": {
+            "question": "Is zero even?",
+            "answer": "Yes. Dividing zero by two leaves a remainder of zero, so the same condition works without a special case."
+          }
         }
       ]
     }

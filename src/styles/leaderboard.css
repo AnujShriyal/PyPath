@@ -39,7 +39,7 @@
   background: #ede8ff;
   border-color: #e2daff;
   color: #6045a5;
-  font-size: 14px;
+  font-size: 15px;
 }
 .level div {
   font-size: 20px;
@@ -66,7 +66,7 @@
 }
 .award {
   margin-top: 22px;
-  font-size: 15px;
+  font-size: 16px;
 }
 .award span,
 .rankRow span,
@@ -82,7 +82,7 @@
 }
 .award small {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   margin-top: 3px;
 }
 .won span {
@@ -114,7 +114,7 @@
 .boardInfo,
 .joinBox,
 .rankLabels {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 .boardInfo {
@@ -187,7 +187,7 @@
   }
   nav button {
     gap: 6px;
-    font-size: 14px;
+    font-size: 15px;
   }
 }
 @media (max-width: 950px) {
@@ -251,7 +251,7 @@
   .rankLabels {
     padding: 12px 0;
     gap: 6px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .rankRow span {
     display: none;
@@ -260,7 +260,7 @@
     font-size: clamp(10px, 3.05vw, 14px);
   }
   .tabs button {
-    font-size: 14px;
+    font-size: 15px;
   }
   .user span {
     font-size: 12px;

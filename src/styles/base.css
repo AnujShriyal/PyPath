@@ -19,7 +19,7 @@ body {
   background: #f9f9fc;
   color: var(--ink);
   font:
-    16px DM,
+    17px DM,
     sans-serif;
   margin: 0;
 }
@@ -56,7 +56,7 @@ button {
   cursor: pointer;
   border: 0;
   padding: 0;
-  font: 600 15px DM;
+  font: 600 16px DM;
   color: inherit;
   gap: 9px;
   transition:
@@ -154,7 +154,7 @@ aside {
 }
 h2 {
   margin: 0;
-  font-size: 21px;
+  font-size: 23px;
   letter-spacing: -0.65px;
   gap: 10px;
 }
@@ -325,8 +325,9 @@ h1 {
   height: 23px;
 }
 p {
-  color: #505267;
-  line-height: 1.65;
+  color: #41445a;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
   margin: 10px 0 0;
 }
 code {
@@ -385,13 +386,13 @@ code {
 }
 .source {
   position: relative;
-  height: 138px;
+  height: 150px;
 }
 pre {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font: 14px/1.7 Mono;
+  font: 16px/1.65 Mono;
 }
 .source > * {
   position: absolute;
@@ -401,7 +402,7 @@ pre {
   border: none;
   white-space: pre;
   tab-size: 4;
-  font: 15px/26px Mono;
+  font: 16px/28px Mono;
   padding: 16px 0;
   margin: 0;
   background: none;
@@ -462,7 +463,7 @@ pre {
 }
 .placeholder {
   color: #9698af;
-  font: 14px DM;
+  font: 15px DM;
 }
 .error {
   color: #ffa4a4;
@@ -573,7 +574,7 @@ input,
   border-radius: 8px;
   border: 1px solid #d9d7e6;
   padding: 12px;
-  font: 16px DM;
+  font: 17px DM;
   resize: vertical;
 }
 @media (max-width: 1090px) {
@@ -690,6 +691,6 @@ input,
   #highlight {
     left: 34px;
     width: calc(100% - 34px);
-    font-size: 14px;
+    font-size: 16px;
   }
 }

@@ -1,0 +1,309 @@
+{
+  "title": "Guided projects",
+  "symbol": "rocket",
+  "level": "Build with Python",
+  "description": "Build three small programs in nine steps. Try your own inputs and download your Python files.",
+  "units": [
+    {
+      "title": "Bill splitter",
+      "symbol": "sprout",
+      "goal": "Split a group meal fairly, even when the total does not divide evenly.",
+      "review": [2, 11, 14],
+      "extend": "Add a tip before splitting. How can you check that the shares always add up to the new total?",
+      "fields": [
+        ["Item prices in cents", "450 325 400"],
+        ["Number of people", "3"]
+      ],
+      "main": "prices = [int(x) for x in input(\"Prices in cents, separated by spaces: \").split()]\npeople = int(input(\"Number of people: \"))\nif people < 1 or any(x < 0 for x in prices):\n    print(\"Use nonnegative prices and at least one person.\")\nelse:\n    for person, cents in enumerate(split_bill(prices, people), 1):\n        print(f\"Person {person}: {cents // 100}.{cents % 100:02d}\")",
+      "preview": "Person 1: 3.92\nPerson 2: 3.92\nPerson 3: 3.91",
+      "lessons": [
+        {
+          "id": 63,
+          "title": "Total the order",
+          "signature": "bill_total(prices)",
+          "idea": "Represent money in whole cents. A running total starts at zero so an empty order costs zero.",
+          "example": "total = 0\nfor amount in [20, 35]:\n    total += amount\nprint(total)",
+          "result": "55",
+          "why": "Move the loop into a function. Replace the sample list with the parameter and return the total after the loop.",
+          "task": "Return the sum of all item prices in cents. Prices are nonnegative integers.",
+          "hint": "Place the return at the same indentation level as the for statement.",
+          "body": "    total = 0\n    for price in prices:\n        total += price\n    return total",
+          "cases": [
+            [[[450, 325, 400]], 1175],
+            [[[]], 0],
+            [[[75]], 75],
+            [[[0, 23, 23]], 46]
+          ],
+          "context": "The first function has one job. It turns a list of individual prices into one total that another function can divide later.",
+          "check": {
+            "question": "What is the total for prices of 125 and 75 cents?",
+            "answer": "The function should return the integer 200. Leave the decimal point and currency formatting for the final display."
+          }
+        },
+        {
+          "id": 64,
+          "title": "Share extra cents",
+          "signature": "shares(total, people)",
+          "idea": "Floor division gives every person the same base amount. The remainder tells you how many extra cents to distribute.",
+          "example": "print(11 // 4)\nprint(11 % 4)",
+          "result": "2\n3",
+          "why": "For 11 cents and four people, give everyone 2 cents. Give one more cent to each of the first three people.",
+          "task": "Return a list of shares in cents. Give the first few people one extra cent each until none remain. There is always at least one person.",
+          "hint": "Loop over range(people). If the index is less than the remainder, append the base plus one. Otherwise append the base.",
+          "body": "    base = total // people\n    extra = total % people\n    result = []\n    for i in range(people):\n        result.append(base + 1 if i < extra else base)\n    return result",
+          "cases": [
+            [
+              [11, 4],
+              [3, 3, 3, 2]
+            ],
+            [
+              [10, 2],
+              [5, 5]
+            ],
+            [
+              [2, 4],
+              [1, 1, 0, 0]
+            ],
+            [[0, 1], [0]],
+            [[17, 1], [17]]
+          ],
+          "context": "When the total cannot be shared equally, a few people pay one extra cent. Nobody should pay more than one cent above anyone else.",
+          "check": {
+            "question": "How do you split two cents among four people?",
+            "answer": "Each person starts at zero. The first two get an extra cent each, so the shares are 1, 1, 0 and 0."
+          }
+        },
+        {
+          "id": 65,
+          "title": "Build the splitter",
+          "signature": "split_bill(prices, people)",
+          "idea": "Combine functions by passing the return value of one into the next. Keep price arithmetic separate from the way amounts are displayed.",
+          "example": "amount = sum([200, 125])\nprint(amount // 5)",
+          "result": "65",
+          "why": "The first line calculates a total. The second uses that result. Your two helpers handle the same stages, including the extra cents.",
+          "task": "Use bill_total(prices) and shares(total, people) to return the list of shares for the full order. The finished app will format these as currency amounts.",
+          "hint": "Save the total in a variable, then return the list from shares.",
+          "body": "    total = bill_total(prices)\n    return shares(total, people)",
+          "cases": [
+            [
+              [[450, 325, 400], 3],
+              [392, 392, 391]
+            ],
+            [
+              [[], 3],
+              [0, 0, 0]
+            ],
+            [
+              [[5, 5], 2],
+              [5, 5]
+            ],
+            [
+              [[1], 2],
+              [1, 0]
+            ]
+          ],
+          "context": "This final function connects the first two steps. Check the types as you go. A list of prices becomes a single number, then a list of amounts owed.",
+          "check": {
+            "question": "How can you check a split without knowing the exact answer?",
+            "answer": "Add all shares and compare that sum with the original bill. Also check that you have one share per person and the largest and smallest differ by at most one cent."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Quiz game",
+      "symbol": "puzzle",
+      "goal": "Create a quiz that accepts flexible answers, counts correct responses and reports a score.",
+      "review": [3, 10, 13],
+      "extend": "Replace the three prompts with your own flashcards. Add a review list of questions the player missed.",
+      "fields": [
+        ["Capital of Japan", "Tokyo"],
+        ["7 × 6", "42"],
+        ["Python keyword for a function", "class"]
+      ],
+      "main": "cards = [(\"Capital of Japan\", \"Tokyo\"), (\"7 x 6\", \"42\"), (\"Python keyword for a function\", \"def\")]\nanswers = []\nkey = []\nfor question, answer in cards:\n    answers.append(input(question + \"? \"))\n    key.append(answer)\nprint(quiz_report(answers, key))",
+      "preview": "Score 2/3",
+      "lessons": [
+        {
+          "id": 66,
+          "title": "Clean up answers",
+          "signature": "clean(text)",
+          "idea": "String methods return new strings. Chain strip() to remove outer whitespace and lower() to ignore capitalization.",
+          "example": "word = \"  PyThOn  \"\nprint(word.strip().lower())",
+          "result": "python",
+          "why": "The spaces disappear before the remaining letters become lowercase. Spaces inside the text should stay.",
+          "task": "Return the answer in lowercase with leading and trailing whitespace removed. Preserve punctuation and internal spaces.",
+          "hint": "Call both methods on text. Remember the parentheses after each method name.",
+          "body": "    return text.strip().lower()",
+          "cases": [
+            [["  ToKYo "], "tokyo"],
+            [[" New York  "], "new york"],
+            [["   "], ""],
+            [["42!"], "42!"]
+          ],
+          "context": "Cleaning text helps the quiz judge the answer itself. A player who adds an accidental space should still get credit for a correct word.",
+          "check": {
+            "question": "Should cleaning |\" New York \"| remove the space between the words?",
+            "answer": "No. Only the spaces around the outside should disappear. The cleaned answer is |\"new york\"|."
+          }
+        },
+        {
+          "id": 67,
+          "title": "Check the answers",
+          "signature": "score(answers, key)",
+          "idea": "Use zip to pair an answer with its matching key. A counter increases only when both cleaned values match.",
+          "example": "for a, b in zip([\"x\", \"y\"], [\"x\", \"z\"]):\n    print(a == b)",
+          "result": "True\nFalse",
+          "why": "Each loop pass unpacks one pair. Use clean on both values before comparing them.",
+          "task": "Return the number of correct answers. Both lists have equal length. Use clean(text) on both sides so spaces and case do not affect the score.",
+          "hint": "Initialize a counter at zero. Inside the loop, add one only when the cleaned strings are equal.",
+          "body": "    correct = 0\n    for answer, expected in zip(answers, key):\n        if clean(answer) == clean(expected):\n            correct += 1\n    return correct",
+          "cases": [
+            [
+              [
+                ["tokyo", "42", "class"],
+                ["Tokyo", "42", "def"]
+              ],
+              2
+            ],
+            [[[], []], 0],
+            [
+              [
+                [" YES ", "a"],
+                ["yes", " A "]
+              ],
+              2
+            ],
+            [[["x"], ["y"]], 0]
+          ],
+          "context": "The answer key contains the correct responses in question order. Pair the first response with the first key entry, then repeat for each remaining question.",
+          "check": {
+            "question": "Why clean both sides of a comparison?",
+            "answer": "The key might contain mixed capitalization or stray spaces too. Applying the same rule to both sides makes comparison consistent."
+          }
+        },
+        {
+          "id": 68,
+          "title": "Show the result",
+          "signature": "quiz_report(answers, key)",
+          "idea": "An f-string inserts the value of an expression inside braces. This keeps presentation separate from scoring.",
+          "example": "points = 4\nprint(f\"Points {points}/5\")",
+          "result": "Points 4/5",
+          "why": "The f before the quote enables substitution. You can put an expression such as len(key) inside braces too.",
+          "task": "Use score(answers, key) to return a string in the form Score 2/3. Return Score 0/0 for an empty quiz.",
+          "hint": "Use one pair of braces for the number correct and a second pair for the length of the key.",
+          "body": "    correct = score(answers, key)\n    return f\"Score {correct}/{len(key)}\"",
+          "cases": [
+            [
+              [
+                ["Tokyo", "42", "class"],
+                ["Tokyo", "42", "def"]
+              ],
+              "Score 2/3"
+            ],
+            [[[], []], "Score 0/0"],
+            [[[" A "], ["a"]], "Score 1/1"],
+            [[["no"], ["yes"]], "Score 0/1"]
+          ],
+          "context": "The score function gives you a number. The report function turns it into a readable message that includes the total number of questions.",
+          "check": {
+            "question": "Why can you display a score for an empty quiz?",
+            "answer": "The slash in the message is just a character. Formatting two zero counts as text does not perform division."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Task tracker",
+      "symbol": "blocks",
+      "goal": "Turn a sequence of add and done commands into a live list of pending tasks.",
+      "review": [8, 9, 19],
+      "extend": "Add a clear command or a way to undo the last action. Decide what should happen when the list is empty.",
+      "fields": [
+        [
+          "Commands, one per line",
+          "add Read book\nadd Walk\ndone Read book\nadd Call Sam"
+        ]
+      ],
+      "main": "print(\"Enter add or done and a task. Submit an empty line to finish.\")\npending = []\nwhile True:\n    command = input(\"> \")\n    if not command:\n        break\n    pending = apply_command(pending, command)\n    print(task_report(pending))",
+      "preview": "1. Walk\n2. Call Sam",
+      "lessons": [
+        {
+          "id": 69,
+          "title": "Parse a command",
+          "signature": "parse(command)",
+          "idea": "The split method accepts a maximum number of splits. Use one split to keep a multiword task together.",
+          "example": "print(\"open My notes\".split(maxsplit=1))",
+          "result": "['open', 'My notes']",
+          "why": "Strip outer whitespace before splitting. Check the number of pieces before accessing the second item.",
+          "task": "Return a list containing the lowercase action and original task name. Accept only add or done. Return [] for an unknown action or missing name.",
+          "hint": "Use parts = command.strip().split(maxsplit=1). Check len(parts) before reading parts[1].",
+          "body": "    parts = command.strip().split(maxsplit=1)\n    if len(parts) != 2:\n        return []\n    action = parts[0].lower()\n    if action not in (\"add\", \"done\"):\n        return []\n    return [action, parts[1]]",
+          "cases": [
+            [[" ADD   Buy milk "], ["add", "Buy milk"]],
+            [["done Read"], ["done", "Read"]],
+            [["add"], []],
+            [[""], []],
+            [["skip A"], []]
+          ],
+          "context": "A command contains an action and a task name. Separating them once lets a single task contain several words without losing any of them.",
+          "check": {
+            "question": "What should happen when the user types only |add|?",
+            "answer": "There is no task name to store. Return an empty list so the next function knows to ignore the command."
+          }
+        },
+        {
+          "id": 70,
+          "title": "Update the list",
+          "signature": "apply_command(tasks, command)",
+          "idea": "Membership checks prevent duplicates and missing-item errors. Copy a list before editing if you want to keep the old version.",
+          "example": "items = [\"Read\"]\nif \"Read\" in items:\n    items.remove(\"Read\")\nprint(items)",
+          "result": "[]",
+          "why": "A command changes the current list only when the action makes sense. Return the updated list even when the action does nothing.",
+          "task": "Use parse(command). Append a new task only once. Remove a completed task if present. Ignore invalid commands. Names are case-sensitive. Preserve order.",
+          "hint": "Use a copy of tasks. Return it early if parse returns an empty list. Then unpack the action and name.",
+          "body": "    result = tasks.copy()\n    parts = parse(command)\n    if not parts:\n        return result\n    action, name = parts\n    if action == \"add\" and name not in result:\n        result.append(name)\n    elif action == \"done\" and name in result:\n        result.remove(name)\n    return result",
+          "cases": [
+            [
+              [["Read"], "add Walk"],
+              ["Read", "Walk"]
+            ],
+            [[["Read"], "add Read"], ["Read"]],
+            [[["Read"], "done Read"], []],
+            [[["A"], "done B"], ["A"]],
+            [[["A"], "skip"], ["A"]],
+            [[[], "ADD Buy milk"], ["Buy milk"]]
+          ],
+          "context": "Treat the pending list as the current state of the program. Each command takes that list and produces the list you want to use next.",
+          "check": {
+            "question": "If a task is already present, should adding it move it to the end?",
+            "answer": "No. Ignore the duplicate and preserve the existing order. This keeps earlier tasks in the positions the user expects."
+          }
+        },
+        {
+          "id": 71,
+          "title": "Print a checklist",
+          "signature": "task_report(tasks)",
+          "idea": "Use enumerate with a starting value of 1 to make a numbered list. Join the lines once at the end.",
+          "example": "lines = []\nfor i, name in enumerate([\"Tea\", \"Milk\"], 1):\n    lines.append(f\"{i}. {name}\")\nprint(\"\\n\".join(lines))",
+          "result": "1. Tea\n2. Milk",
+          "why": "The separator goes between lines only. The app passes the updated list to your formatter after each command.",
+          "task": "Return all pending tasks as a numbered string, one per line, with no trailing newline. For an empty list return All done!",
+          "hint": "Handle the empty list first. Use the pattern above with tasks and return the joined string instead of printing it.",
+          "body": "    if not tasks:\n        return \"All done!\"\n    lines = []\n    for i, task in enumerate(tasks, 1):\n        lines.append(f\"{i}. {task}\")\n    return \"\\n\".join(lines)",
+          "cases": [
+            [[["Walk", "Call Sam"]], "1. Walk\n2. Call Sam"],
+            [[[]], "All done!"],
+            [[["Read"]], "1. Read"],
+            [[["A", "B", "C"]], "1. A\n2. B\n3. C"]
+          ],
+          "context": "The last function prepares text for the user. Keep the task names unchanged and add numbers only when building the displayed checklist.",
+          "check": {
+            "question": "If the first task is removed, what number should the next task show?",
+            "answer": "It becomes item 1 because the display is rebuilt from the remaining tasks. The numbers describe the current order."
+          }
+        }
+      ]
+    }
+  ]
+}

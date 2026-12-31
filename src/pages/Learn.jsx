@@ -10,14 +10,19 @@ import {
 } from 'lucide-react'
 import { nextLesson, number, trackFor } from '../data/curriculum'
 import { badges, saveSolution, xp } from '../utils/progress'
+import { ProjectGuide, ProjectPreview } from '../components/Projects'
+import { helperCode } from '../utils/projects'
 import CourseSidebar from '../components/CourseSidebar'
 import Editor from '../components/Editor'
 import Dialog from '../components/Dialog'
+import QuickCheck from '../components/QuickCheck'
 import FormattedText from '../components/FormattedText'
 
 function Instructions({ lesson, useStarter }) {
   const { idea, example, result, why, task, scaffold, expected } = lesson
   const lines = scaffold.split('\n')
+  if (lesson.project)
+    return <ProjectGuide lesson={lesson} useStarter={useStarter} />
   if (lesson.difficulty)
     return (
       <section className="practice interview">
@@ -26,6 +31,7 @@ function Instructions({ lesson, useStarter }) {
           Interview problem
         </h2>
         <p>{task}</p>
+        <FormattedText>{lesson.context}</FormattedText>
         <p>
           <b>Constraints</b> {lesson.constraints}
         </p>
@@ -41,7 +47,11 @@ function Instructions({ lesson, useStarter }) {
             </div>
           </div>
         ))}
+        <p>
+          <b>Example 1 explained</b>
+        </p>
         <p>{why}</p>
+        <QuickCheck check={lesson.check} />
         <pre>{lines[0]}</pre>
         <p>
           Write the function and return your result. Run code calls it on{' '}
@@ -65,6 +75,7 @@ function Instructions({ lesson, useStarter }) {
           How it works
         </h2>
         <FormattedText>{idea}</FormattedText>
+        <FormattedText>{lesson.context}</FormattedText>
         <div className="demo">
           <div>
             <strong>Example</strong>
@@ -76,6 +87,7 @@ function Instructions({ lesson, useStarter }) {
           </div>
         </div>
         <FormattedText>{why}</FormattedText>
+        <QuickCheck check={lesson.check} />
       </div>
       <div className="practice">
         <h2>
@@ -88,8 +100,9 @@ function Instructions({ lesson, useStarter }) {
             <p>
               Define{' '}
               <code>{lines.find((line) => line.startsWith('def solve('))}</code>{' '}
-              and return the answer inside the function. Test it with this line
-              outside the function.
+              and return the answer inside the function. Then start a new line
+              at the left edge and type the test call below. The editor checks
+              your printed result and tests your function with other inputs.
             </p>
             <pre>{lines.at(-1)}</pre>
           </>
@@ -111,6 +124,8 @@ function Instructions({ lesson, useStarter }) {
 
 export default function Learn({ lesson, data, setData }) {
   const { id, title } = lesson
+  if (lesson.project)
+    lesson = { ...lesson, helpers: helperCode(lesson, data.notes) }
   const [expanded, setExpanded] = useState(false)
   const [summary, setSummary] = useState(null)
   function finish(code, output, advance) {
@@ -124,6 +139,7 @@ export default function Learn({ lesson, data, setData }) {
     setSummary({
       fresh: !data.notes[id],
       unlocked,
+      built: lesson.project?.lessons.every((l) => updated.notes[l.id]),
       target: nextLesson(updated.notes, id + 1),
     })
   }
@@ -147,7 +163,9 @@ export default function Learn({ lesson, data, setData }) {
         <div className="hero">
           <div>
             <strong>
-              {lesson.difficulty || 'Lesson'} {number(id)}
+              {lesson.project
+                ? 'Step ' + lesson.step + ' of 3'
+                : (lesson.difficulty || 'Lesson') + ' ' + number(id)}
             </strong>
             <Clock3 />
             {lesson.minutes ?? (id < 5 ? 5 : id < 15 ? 8 : 12)} min
@@ -159,12 +177,19 @@ export default function Learn({ lesson, data, setData }) {
             <Instructions lesson={lesson} useStarter={useStarter} />
           )}
         </Editor>
+        {lesson.project && (
+          <ProjectPreview project={lesson.project} notes={data.notes} />
+        )}
       </article>
       {summary && (
         <Dialog onClose={() => setSummary(null)}>
           <img src="./images/duck.svg" width="66" alt="" />
           <h2>
-            {summary.target == null ? 'Course complete!' : 'Lesson complete!'}
+            {summary.built
+              ? lesson.project.title + ' complete!'
+              : summary.target == null
+                ? 'Course complete!'
+                : 'Lesson complete!'}
           </h2>
           {summary.fresh && (
             <p className="earned">+10 XP · {xp(data)} XP total</p>
@@ -173,8 +198,19 @@ export default function Learn({ lesson, data, setData }) {
             <p>Unlocked {summary.unlocked.join(', ')}</p>
           )}
           <p>Your code, output and key takeaway are saved in My Notes.</p>
+          {summary.built && (
+            <button
+              className="primary"
+              onClick={() => {
+                setSummary(null)
+                document.getElementById('project-preview')?.scrollIntoView()
+              }}
+            >
+              Try your program <ArrowRight />
+            </button>
+          )}
           <button
-            className="primary"
+            className={summary.built ? 'next-project' : 'primary'}
             onClick={() =>
               (location.hash =
                 summary.target == null

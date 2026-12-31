@@ -20,7 +20,7 @@ module.exports = function scoreboard(
   const add = db.prepare('INSERT OR IGNORE INTO scores VALUES (?,?,?)')
   const rank =
     db.prepare(`SELECT p.name, p.token = ? AS mine, count(s.lesson)*10 AS xp,
-   sum(CASE WHEN s.lesson >= ? THEN 10 ELSE 0 END) AS dsa,
+   sum(CASE WHEN s.lesson >= ? AND s.lesson < ? THEN 10 ELSE 0 END) AS dsa,
    sum(CASE WHEN s.earned >= ? THEN 10 ELSE 0 END) AS week
    FROM players p LEFT JOIN scores s ON p.token=s.player
    WHERE listed=1 GROUP BY p.token ORDER BY p.name COLLATE NOCASE, p.rowid`)
@@ -92,7 +92,7 @@ module.exports = function scoreboard(
       monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7))
       reply(200, {
         joined: !!player.get(token)?.listed,
-        rows: rank.all(token, dsa, monday.getTime()),
+        rows: rank.all(token, dsa, tracks[4].start, monday.getTime()),
       })
     } catch (err) {
       reply(err instanceof SyntaxError ? 400 : 500, {})

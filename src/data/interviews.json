@@ -29,7 +29,12 @@
             [[[-2, -1, 2], -3], 1],
             [[[5], 5], 1],
             [[[4, 3], 2], 0]
-          ]
+          ],
+          "context": "A contiguous slice takes neighboring elements without skipping any. Two slices count separately if they start or end at different indexes.",
+          "check": {
+            "question": "How many slices of |[0, 0]| sum to zero?",
+            "answer": "Three. Each zero works alone, and the two zeros together form a third slice."
+          }
         },
         {
           "id": 52,
@@ -86,7 +91,12 @@
               2
             ],
             [[[[5, 8]]], 1]
-          ]
+          ],
+          "context": "A room is occupied only while a meeting is running. Two meetings that touch at a single endpoint can share the same room.",
+          "check": {
+            "question": "Do three meetings require three rooms?",
+            "answer": "Only if all three are running at the same moment. Three meetings held one after another can share one room."
+          }
         },
         {
           "id": 53,
@@ -109,7 +119,12 @@
             [[[1, 3, 5], 4], -1],
             [[[3, 4, 5, 1, 2], 3], 0],
             [[[8, 1, 2, 3], 3], 3]
-          ]
+          ],
+          "context": "A rotation moves a block from one end of a sorted list to the other without changing the order within either block.",
+          "check": {
+            "question": "Which index should you return for 1 in |[4, 5, 1, 2, 3]|?",
+            "answer": "Return 2. Indexes refer to the array as supplied, even though 1 would come first in sorted order."
+          }
         },
         {
           "id": 54,
@@ -170,7 +185,12 @@
               ],
               true
             ]
-          ]
+          ],
+          "context": "Each prerequisite creates a one-way dependency. A course with no prerequisites is available immediately, even if no other course mentions it.",
+          "check": {
+            "question": "Can a course require itself and still be completed?",
+            "answer": "No. It would need to be complete before it could start. One such course prevents finishing the whole set."
+          }
         }
       ]
     },
@@ -200,7 +220,12 @@
             [["CABEFGECD", "CE"], "EC"],
             [["xaA", "Aa"], "aA"],
             [["aaba", "aa"], "aa"]
-          ]
+          ],
+          "context": "A substring must keep neighboring characters together. The required letters can appear in any order inside it, and unrelated characters are allowed.",
+          "check": {
+            "question": "Would |AB| satisfy the pattern |AAB|?",
+            "answer": "No. The pattern requires two copies of A. A window containing only one A is still short, even though both letter types appear."
+          }
         },
         {
           "id": 56,
@@ -223,7 +248,12 @@
             [[[4, 2, 0, 3, 2, 5]], 9],
             [[[5, 0, 5, 0, 5]], 10],
             [[[2]], 0]
-          ]
+          ],
+          "context": "Imagine viewing the bars from the side. Water stays only where there is a wall on both sides, and a lower wall lets excess water escape.",
+          "check": {
+            "question": "How much water fits between walls of heights 5 and 2 above a single bar of height 1?",
+            "answer": "The shorter wall limits the water level to 2. Subtract the bar height of 1, leaving one unit of water."
+          }
         },
         {
           "id": 57,
@@ -246,7 +276,12 @@
             [[[1, 2, 3, 4]], 6],
             [[[4, 3, 2, 1]], 6],
             [[[0, 9, 0]], 9]
-          ]
+          ],
+          "context": "A rectangle spans a consecutive group of bars. All bars in that group must be tall enough to support its full height.",
+          "check": {
+            "question": "Can a rectangle of height 4 cover |[5, 2, 6]|?",
+            "answer": "No. The middle bar limits the full width to height 2. A taller rectangle must use a narrower range."
+          }
         },
         {
           "id": 58,
@@ -284,7 +319,12 @@
               [[9, 2, 1, 0], 2],
               [9, 2, 1]
             ]
-          ]
+          ],
+          "context": "A window of width k moves one position at a time. You need one answer for each complete window, including the first and last.",
+          "check": {
+            "question": "How many answers should five items give when k is 3?",
+            "answer": "Three. The windows start at indexes 0, 1 and 2. Any later start leaves too few items."
+          }
         }
       ]
     },
@@ -312,7 +352,12 @@
             [["cat", "dog", ["dog", "cab"]], -1],
             [["a", "z", ["z"]], 1],
             [["aaa", "bbb", ["baa", "bba", "bbb", "aba", "aab"]], 3]
-          ]
+          ],
+          "context": "Think of one move as replacing one letter in place. Every intermediate spelling must be in the supplied dictionary, and no move can insert or remove a letter.",
+          "check": {
+            "question": "Does a sequence of five words count as five moves?",
+            "answer": "It counts as four moves. The starting word is already present, so only the transitions count."
+          }
         },
         {
           "id": 60,
@@ -335,7 +380,12 @@
             [[[0, 5]], 5],
             [[[1, 1, 1]], 3],
             [[[2, 2]], 6]
-          ]
+          ],
+          "context": "After each burst, the two surviving neighbors become adjacent. This means the value of a later burst depends on the earlier choices.",
+          "check": {
+            "question": "What happens if there is just one balloon with value 7?",
+            "answer": "Both missing neighbors contribute 1. The only possible score is 1 × 7 × 1, which equals 7."
+          }
         },
         {
           "id": 61,
@@ -361,7 +411,12 @@
             [["aa", "a"], false],
             [["mississippi", "mis*is*p*."], false],
             [["", "."], false]
-          ]
+          ],
+          "context": "A pattern describes the entire text. A dot stands for one character, while a star changes how often the preceding item can occur.",
+          "check": {
+            "question": "Does |a*b| match the single letter |b|?",
+            "answer": "Yes. The star allows zero copies of a. The final b then matches the whole remaining text."
+          }
         },
         {
           "id": 62,
@@ -409,7 +464,12 @@
               ],
               3
             ]
-          ]
+          ],
+          "context": "The median is the center of the combined sorted order. With an even number of items, the center lies halfway between two values.",
+          "check": {
+            "question": "If one list is empty and the other is |[2, 6, 9]|, what is the median?",
+            "answer": "It is 6. An empty list contributes no values, so the middle of the other list is already the combined median."
+          }
         }
       ]
     }

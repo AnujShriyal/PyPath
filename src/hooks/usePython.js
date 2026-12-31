@@ -60,7 +60,7 @@ export function usePython() {
       finish({
         error: 'Python could not start. Refresh the page and try again.',
       })
-    worker.postMessage({ code, rule: lesson?.rule })
+    worker.postMessage({ code, rule: lesson?.rule,target:lesson?.target,helpers:lesson?.helpers })
   }
   return { result, clear, run }
 }

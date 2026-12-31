@@ -2,7 +2,8 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const read = (file) => fs.readFileSync(file, 'utf8')
-const { lessons } = require('../src/data/curriculum.js')
+const { helperCode, program, previewCode } = require('../src/utils/projects.js')
+const { lessons, tracks } = require('../src/data/curriculum.js')
 assert.deepEqual(
   lessons.map((l) => l.id),
   Array.from(lessons.keys()),
@@ -20,6 +21,11 @@ vm.runInNewContext(read('public/workers/python.js'), context)
 async function test() {
   for (const {
     title,
+    context: explanation,
+    check,
+    target,
+    project,
+    id,
     samples,
     scaffold: starter,
     expected,
@@ -29,6 +35,10 @@ async function test() {
     result: display,
     why,
   } of lessons) {
+    for (const text of [explanation, check.question, check.answer]) {
+      assert.ok(text?.trim(), title)
+      assert.equal(text.split('|').length % 2, 1, title)
+    }
     if (samples) {
       for (const { call, answer } of samples) {
         const code =
@@ -56,17 +66,33 @@ async function test() {
         title + JSON.stringify(context.result),
       )
     }
-    await context.onmessage({ data: { code: solution, rule } })
+    const helpers = project ? helperCode(lessons[id], {}) : ''
+    await context.onmessage({ data: { code: solution, rule, target, helpers } })
     assert.equal(
       context.result.valid,
       true,
       title + JSON.stringify(context.result),
     )
     assert.equal(context.result.output, expected, title)
-    await context.onmessage({ data: { code: starter, rule } })
+    await context.onmessage({ data: { code: starter, rule, target, helpers } })
     assert.ok(
       !context.result.valid || context.result.output !== expected,
       title,
+    )
+  }
+  for (const project of tracks[4].units) {
+    const notes = Object.fromEntries(
+      project.lessons.map(({ id }) => [id, { code: lessons[id].solution }]),
+    )
+    const source = program(project, notes)
+    const code = previewCode(
+      source,
+      project.fields.map((f) => f[1]),
+    )
+    await context.onmessage({ data: { code } })
+    assert.ok(
+      context.result.output?.endsWith(project.preview),
+      JSON.stringify(context.result),
     )
   }
   await context.onmessage({ data: { code: 'print(' } })

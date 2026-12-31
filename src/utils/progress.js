@@ -56,6 +56,14 @@ export function badges(data) {
       essentials,
       tracks[1].lessons.length,
     ],
+    [
+      'rocket',
+      'Builder',
+      'Finish a guided project',
+      tracks[4].units.filter((u) => u.lessons.every((l) => data.notes[l.id]))
+        .length,
+      1,
+    ],
     ['network', 'Problem solver', 'Solve 5 DSA lessons', dsa, 5],
     [
       'trophy',

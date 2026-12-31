@@ -7,6 +7,7 @@ function download(entries) {
     .map(([id, n]) =>
       [
         '## ' + lessons[id].title,
+        lessons[id].context.replaceAll('|', '`'),
         lessons[id].idea.replaceAll('|', '`'),
         '```python\n' + n.code + '\n```',
         'Output\n\n```\n' + n.output + '\n```',
@@ -46,6 +47,7 @@ export default function Notes({ data, setData }) {
               {trackFor(+id).title} · {number(+id)} <ArrowUpRight />
             </button>
             <h2>{lessons[id].title}</h2>
+            <FormattedText>{lessons[id].context}</FormattedText>
             <FormattedText>{lessons[id].idea}</FormattedText>
             <pre>{n.code}</pre>
             <b>Output</b>

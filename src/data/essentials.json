@@ -20,7 +20,12 @@
           "expected": "4",
           "hint": "Call get on prices with fruit and a default of 0.",
           "solution": "def solve(fruit):\n    prices = {\"apple\": 4, \"pear\": 3}\n    return prices.get(fruit, 0)\n\nprint(solve(\"apple\"))",
-          "rule": "cases:[[\"apple\",4],[\"pear\",3],[\"lime\",0]]"
+          "rule": "cases:[[\"apple\",4],[\"pear\",3],[\"lime\",0]]",
+          "context": "Think of each key as a label on a drawer. You use the label to reach the value directly. A price list can use fruit names as keys and numbers as prices.",
+          "check": {
+            "question": "What if a key exists but its value is zero?",
+            "answer": "The lookup returns zero. The default is used only for a missing key, even when the stored value is zero or an empty string."
+          }
         },
         {
           "id": 18,
@@ -34,7 +39,12 @@
           "expected": "2",
           "hint": "Use set() with the list as its argument.",
           "solution": "def solve(items):\n    unique = set(items)\n    return len(unique)\n\nprint(solve([1,1,4]))",
-          "rule": "cases:[[[1,1,4],2],[[],0],[[2,2,2],1]]"
+          "rule": "cases:[[[1,1,4],2],[[],0],[[2,2,2],1]]",
+          "context": "A set answers the question “Which values appeared?” Once an item is in the set, adding the same value again leaves the size unchanged.",
+          "check": {
+            "question": "How many distinct values are in |[3, 3, 5, 3]|?",
+            "answer": "Two. The repeated copies of 3 count once and 5 adds one more distinct value."
+          }
         },
         {
           "id": 19,
@@ -48,7 +58,12 @@
           "expected": "4",
           "hint": "Convert point into a tuple with tuple(point).",
           "solution": "def solve(point):\n    x, y = tuple(point)\n    return x - y\n\nprint(solve([7,3]))",
-          "rule": "cases:[[[7,3],4],[[1,4],-3]]"
+          "rule": "cases:[[[7,3],4],[[1,4],-3]]",
+          "context": "A tuple is useful for a fixed record like a point. Once created, its positions cannot be reassigned. When unpacking, Python matches names to values from left to right.",
+          "check": {
+            "question": "Can |x, y = (2, 4, 6)| unpack all three numbers?",
+            "answer": "No. There are three values and only two names. Python raises ValueError because it cannot place the extra value."
+          }
         },
         {
           "id": 20,
@@ -62,7 +77,12 @@
           "expected": "[4, 16]",
           "hint": "Use n*n as the expression and check n % 2 == 0.",
           "solution": "def solve(nums):\n    return [n*n for n in nums if n % 2 == 0]\n\nprint(solve([1,2,4]))",
-          "rule": "cases:[[[1,2,4],\"[4, 16]\"],[[],\"[]\"],[[-2,3,0],\"[4, 0]\"]]"
+          "rule": "cases:[[[1,2,4],\"[4, 16]\"],[[],\"[]\"],[[-2,3,0],\"[4, 0]\"]]",
+          "context": "A comprehension combines three decisions in one line. Choose a source, decide which items to keep, then describe what each kept item becomes.",
+          "check": {
+            "question": "Does filtering happen before or after the calculation?",
+            "answer": "The condition checks the original item first. Only items that pass the test reach the expression that builds the output list."
+          }
         }
       ]
     },
@@ -82,7 +102,12 @@
           "expected": "3",
           "hint": "Floor division by 10 drops the last digit.",
           "solution": "def solve(n):\n    count = 0\n    while n > 0:\n        count += 1\n        n = n // 10\n    return count\n\nprint(solve(365))",
-          "rule": "cases:[[365,3],[4,1],[1000,4]]"
+          "rule": "cases:[[365,3],[4,1],[1000,4]]",
+          "context": "Use a while loop when the number of repetitions depends on how the data changes. Python checks the condition before every pass, including the first.",
+          "check": {
+            "question": "Why use |//| rather than |/| to drop a digit?",
+            "answer": "For a positive integer, |42 // 10| gives 4. Ordinary division gives 4.2, so the next pass would still be working with a fraction."
+          }
         },
         {
           "id": 22,
@@ -96,7 +121,12 @@
           "expected": "0",
           "hint": "Replace the blank with the exception class ValueError.",
           "solution": "def solve(text):\n    try:\n        return int(text)\n    except ValueError:\n        return 0\n\nprint(solve(\"oops\"))",
-          "rule": "cases:[[\"oops\",0],[\"42\",42],[\"-4\",-4]]"
+          "rule": "cases:[[\"oops\",0],[\"42\",42],[\"-4\",-4]]",
+          "context": "An exception interrupts the normal order of instructions. A matching handler gives the program a specific way to recover and continue.",
+          "check": {
+            "question": "Does |int(\"3.5\")| return 3?",
+            "answer": "No. The string contains a decimal point, so it cannot be parsed directly as an integer. The conversion raises ValueError."
+          }
         },
         {
           "id": 23,
@@ -110,7 +140,12 @@
           "expected": "3",
           "hint": "Call math.ceil with n.",
           "solution": "import math\n\ndef solve(n):\n    return math.ceil(n)\n\nprint(solve(2.1))",
-          "rule": "cases:[[2.1,3],[-2.3,-2],[5,5]]"
+          "rule": "cases:[[2.1,3],[-2.3,-2],[5,5]]",
+          "context": "Importing a module makes its tools available by name. The dot in |math.sqrt| tells Python to look inside the math module for the square root function.",
+          "check": {
+            "question": "What is |math.ceil(-2.3)|?",
+            "answer": "It is −2. Rounding up moves toward the greater number on the number line, even when both numbers are negative."
+          }
         }
       ]
     },
@@ -130,7 +165,12 @@
           "expected": "25",
           "hint": "Assign start to self.balance inside __init__.",
           "solution": "class Account:\n    def __init__(self, start):\n        self.balance = start\n\n    def deposit(self, amount):\n        self.balance += amount\n\ndef solve(start):\n    account = Account(start)\n    account.deposit(5)\n    return account.balance\n\nprint(solve(20))",
-          "rule": "cases:[[20,25],[0,5],[100,105]]"
+          "rule": "cases:[[20,25],[0,5],[100,105]]",
+          "context": "An instance is one object created from a class. Two accounts can use the same deposit method but keep different balances because each call refers to its own account.",
+          "check": {
+            "question": "If two bags start with two items each, does adding to one change the other?",
+            "answer": "No. Each object has a separate items attribute. Updating the first leaves the second at two."
+          }
         },
         {
           "id": 25,
@@ -144,7 +184,12 @@
           "expected": "[2, 4]",
           "hint": "Use yield instead of return so the loop can resume.",
           "solution": "def positives(nums):\n    for n in nums:\n        if n > 0:\n            yield n\n\ndef solve(nums):\n    return list(positives(nums))\n\nprint(solve([-1,2,0,4]))",
-          "rule": "cases:[[[-1,2,0,4],\"[2, 4]\"],[[],\"[]\"],[[-3],\"[]\"]]"
+          "rule": "cases:[[[-1,2,0,4],\"[2, 4]\"],[[],\"[]\"],[[-3],\"[]\"]]",
+          "context": "Calling a generator function creates an iterator. Its body starts when you ask for a value, so you can stop early without computing the remaining results.",
+          "check": {
+            "question": "Can you read the same exhausted generator twice?",
+            "answer": "Once it has produced all its values, another pass produces nothing. Call the generator function again to start a fresh sequence."
+          }
         }
       ]
     }

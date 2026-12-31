@@ -24,11 +24,13 @@ def run(code, rule):
             valid = any(t.type == tokenize.COMMENT for t in tokenize.generate_tokens(io.StringIO(code).readline))
         env = {'__name__':'__main__'}
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            if helpers:
+                exec(compile(helpers,'helpers.py','exec'),env)
             exec(compile(tree,'main.py','exec'),env)
             if kind == 'interview':
                 cases = json.loads(name)
-                if not callable(env.get('solve')):
-                    return dict(output='',valid=False,detail='Define solve with the parameters shown in the prompt.')
+                if not callable(env.get(target)):
+                    return dict(output='',valid=False,detail=f'Define {target} with the parameters shown in the prompt.')
                 def matches(actual, expected):
                     if type(expected) in (int, float):
                         return type(actual) in (int, float) and actual == expected
@@ -36,12 +38,12 @@ def run(code, rule):
                         return type(actual) is list and len(actual) == len(expected) and all(matches(x,y) for x,y in zip(actual,expected))
                     return type(actual) is type(expected) and actual == expected
                 for index, (args, expected) in enumerate(cases, 1):
-                    call = 'solve(' + ', '.join(map(repr,args)) + ')'
-                    actual = env['solve'](*args)
+                    call = target + '(' + ', '.join(map(repr,args)) + ')'
+                    actual = env[target](*args)
                     if not matches(actual,expected):
                         return dict(output=repr(actual)[:500],valid=False,detail=f"Case {index} of {len(cases)} failed. {call} expected {expected!r}, got {repr(actual)[:200]}.")
                 sample = cases[0][1]
-                return dict(output=str(sample) if type(sample) is bool else json.dumps(sample,separators=(',',':')),valid=True)
+                return dict(output=str(sample) if type(sample) is bool or (target != 'solve' and type(sample) is str) else json.dumps(sample,separators=(',',':')),valid=True)
             if kind == 'cases':
                 if not callable(env.get('solve')):
                     return dict(output=out.getvalue().rstrip(),valid=False,detail='Define a function named solve with one parameter. Check the example call above.')
@@ -67,6 +69,8 @@ json.dumps(run(source, rule))
 onmessage = async ({ data }) => {
   try {
     const py = await ready
+    py.globals.set('target', data.target || 'solve')
+    py.globals.set('helpers',data.helpers || '')
     py.globals.set('source', data.code)
     py.globals.set('rule', data.rule || '')
     postMessage(JSON.parse(py.runPython(script)))

@@ -13,20 +13,20 @@
 }
 .welcome p {
   max-width: 51%;
-  font-size: 17px;
+  font-size: 18px;
   margin: 14px 0 22px;
 }
 .home .title {
   margin: 34px 0 18px;
 }
 .home h2 {
-  font-size: 25px;
+  font-size: 27px;
   letter-spacing: -0.9px;
 }
 .home .title span,
 .meta,
 small {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 .cards {
@@ -100,7 +100,7 @@ h3 {
   letter-spacing: -0.75px;
 }
 .path p {
-  font-size: 15px;
+  font-size: 16px;
   flex: 1;
   margin-bottom: 24px;
 }
@@ -130,7 +130,7 @@ h3 {
 .library input {
   margin: 0;
   padding: 10px 12px 10px 41px;
-  font-size: 14px;
+  font-size: 15px;
   width: 276px;
   border-radius: 12px;
 }
@@ -153,7 +153,7 @@ summary small {
 #catalog a {
   border-top: 1px solid var(--line);
   padding: 13px 23px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 550;
 }
 #catalog a:hover,
@@ -174,15 +174,12 @@ summary:hover {
 }
 .guide {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
-#tip summary {
-  padding: 12px 0 0;
-}
-#tip pre {
+#solution pre {
   background: #202132;
   color: white;
   border-radius: 10px;
@@ -254,7 +251,7 @@ aside h2 {
   }
   .welcome p {
     max-width: 100%;
-    font-size: 15px;
+    font-size: 16px;
     margin-bottom: 36px;
   }
   .home .title {
@@ -273,7 +270,7 @@ aside h2 {
   }
   #catalog summary {
     padding: 16px 10px;
-    font-size: 14px;
+    font-size: 15px;
   }
   #catalog summary small {
     font-size: 12px;

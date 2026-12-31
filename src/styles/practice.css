@@ -22,7 +22,7 @@
 .demo strong,
 .expected b {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
   color: var(--purple);
   margin-bottom: 7px;
 }
@@ -55,13 +55,13 @@
 }
 .practice button {
   margin-top: 15px;
-  font-size: 14px;
+  font-size: 15px;
 }
 #code::placeholder {
   color: #9297b4;
   opacity: 1;
 }
-#tip pre {
+#solution pre {
   white-space: pre;
   overflow: auto;
 }
@@ -80,7 +80,7 @@
   }
   .demo pre,
   .practice pre {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -95,4 +95,225 @@
 }
 .interview .demo {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.guide-line {
+  margin: -6px 0 20px;
+}
+.guide-line a,
+.project-guide a,
+.preview a {
+  color: var(--purple);
+  font-weight: 600;
+}
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.project-list .meta b {
+  margin-left: 0;
+}
+#projects,
+.preview {
+  scroll-margin-top: 20px;
+}
+.stepLinks,
+.project-guide details a,
+.preview a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.stepLinks a {
+  font-size: 14px;
+  padding: 7px 10px;
+  background: #fff;
+  border-radius: 8px;
+}
+.stepLinks [aria-current] {
+  background: var(--purple);
+  color: white;
+}
+.project-guide summary,
+.preview summary {
+  padding: 12px 0;
+  font-size: 15px;
+}
+.project-guide pre,
+.preview pre {
+  overflow: auto;
+  white-space: pre;
+  line-height: 1.6;
+}
+.project-guide details pre,
+.preview details pre {
+  background: #202132;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+.preview textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font: 15px Mono;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.preview button.primary {
+  color: white;
+}
+.preview .actions {
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  gap: 8px;
+}
+.next-project {
+  margin: 16px auto 0;
+}
+.expected b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compilerTools,
+.compilerTools a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.compilerTools {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.compilerTools a,
+.compilerTools button {
+  font: 600 14px DM;
+  color: var(--purple);
+  padding: 5px 0;
+}
+.compilerTools button:disabled {
+  color: var(--muted);
+  opacity: 0.7;
+  cursor: default;
+}
+.compilerTools a:hover,
+.compilerTools button:enabled:hover {
+  text-decoration: underline;
+}
+.compilerTools svg {
+  width: 16px;
+}
+.compilerTools [role='status'] {
+  width: 100%;
+  font-size: 14px;
+  color: var(--muted);
+}
+.compilerTools textarea {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+.lessonActions {
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+#reveal {
+  color: #605879;
+  padding: 8px;
+}
+#reveal svg,
+#reveal:hover {
+  color: var(--purple);
+}
+#complete {
+  margin-left: auto;
+}
+#solution {
+  margin: 16px 0;
+}
+#solution pre {
+  margin-top: 10px;
+  max-height: 420px;
+}
+@media (max-width: 580px) {
+  .lessonActions {
+    justify-content: space-between;
+  }
+  #complete {
+    width: 100%;
+  }
+  .compilerTools a,
+  .compilerTools button {
+    font-size: 15px;
+    gap: 4px;
+  }
+  #reveal {
+    font-size: 14px;
+    padding: 6px;
+  }
+}
+
+.intro p,
+.practice p,
+.note p,
+#solution p {
+  font-size: clamp(17px, 1.5vw, 18px);
+  max-width: 74ch;
+}
+.quick-check {
+  margin: 18px 0 4px;
+  border-left: 4px solid #a795f6;
+  background: #f0edff;
+  padding: 16px 20px;
+  border-radius: 0 12px 12px 0;
+}
+.quick-check strong {
+  color: #5436af;
+  font-size: 15px;
+}
+.quick-check p {
+  margin-top: 5px;
+}
+.quick-check details summary {
+  font-size: 16px;
+  color: #5f3dc5;
+  padding: 10px 0 0;
+}
+#tip,
+#feedback:not(:empty) {
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .demo {
+    display: block;
+  }
+  .demo > div + div {
+    border: 0;
+  }
+  .quick-check {
+    padding: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .compilerTools button,
+  .compilerTools a {
+    font-size: 13px;
+  }
 }

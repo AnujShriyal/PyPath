@@ -9,6 +9,7 @@ import {
   tracks,
 } from '../data/curriculum'
 import { count } from '../utils/progress'
+import { ProjectRoadmap } from '../components/Projects'
 import Icon from '../components/Icon'
 
 function Path({ track, data }) {
@@ -137,11 +138,25 @@ export default function Home({ data }) {
           {count(data)} of {lessons.length} lessons completed
         </span>
       </div>
+      <p className="guide-line">
+        Start with Python Basics, then{' '}
+        <a
+          href="#projects"
+          onClick={(e) => {
+            e.preventDefault()
+            document.getElementById('projects').scrollIntoView()
+          }}
+        >
+          build your first project
+        </a>
+        . Study Essentials before tackling DSA and interview problems.
+      </p>
       <div className="cards">
-        {tracks.map((t) => (
+        {tracks.slice(0, 4).map((t) => (
           <Path key={t.start} track={t} data={data} />
         ))}
       </div>
+      <ProjectRoadmap notes={data.notes} />
       <Library notes={data.notes} />
     </div>
   )

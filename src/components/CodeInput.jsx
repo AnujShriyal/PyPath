@@ -41,7 +41,8 @@ export default function CodeInput({ code, change, run, selection }) {
       el.setSelectionRange(start, start + 3)
       el.scrollTop = Math.max(
         0,
-        (code.slice(0, start).split('\n').length - 4) * 26,
+        (code.slice(0, start).split('\n').length - 4) *
+          parseFloat(getComputedStyle(el).lineHeight),
       )
       selection.current = null
     }

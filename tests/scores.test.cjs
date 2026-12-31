@@ -39,6 +39,9 @@ async function test() {
   ])
   await a('sync', [require('../src/data/curriculum.js').lessons.length], 400)
   assert.equal((await a('sync', [51, 62])).rows[0].dsa, 30)
+  const project = (await a('sync', [63, 71])).rows[0]
+  assert.equal(project.dsa, 30)
+  assert.equal(project.xp, 60)
   time += 86400000
   assert.equal((await a('sync', [26])).rows[0].week, 0)
   await b('leave')
