@@ -2,3 +2,5 @@ node_modules/
 dist/
 scores.sqlite*
 public/pyodide/
+.env
+.env.*

@@ -140,8 +140,8 @@ export default function Leaderboard({ data, setData, scores }) {
           </div>
           {error && (
             <p role="alert">
-              Shared rankings are unavailable. Your XP and achievements are
-              saved locally.
+              Shared rankings are unavailable. You can still earn XP and
+              achievements.
             </p>
           )}
           {board ? (
@@ -189,7 +189,7 @@ export default function Leaderboard({ data, setData, scores }) {
           <p>
             Other learners will see this name and your scores. The server saves
             completed lesson IDs to count points once. Your code and notes stay
-            here.
+            private.
           </p>
           <p>
             Earlier lessons count for all-time and DSA scores. Weekly XP starts

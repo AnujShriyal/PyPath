@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdirSync, copyFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -28,10 +28,16 @@ export default defineConfig({
         }
       },
       configureServer(server) {
-        const createBoard = createRequire(import.meta.url)(
-          './server/scores.cjs',
+        const createApi = createRequire(import.meta.url)('./server/api.cjs')
+        const env = loadEnv(
+          server.config.mode,
+          process.cwd(),
+          'GOOGLE_CLIENT_ID',
         )
-        server.middlewares.use('/api/scores', createBoard())
+        const api = createApi({ clientId: env.GOOGLE_CLIENT_ID })
+        server.middlewares.use((req, res, next) =>
+          req.url.startsWith('/api/') ? api(req, res) : next(),
+        )
       },
     },
   ],

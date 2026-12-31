@@ -22,11 +22,26 @@ Read **How it works**, compare the example with its output, then write your own 
 
 In lessons and the playground, press **Tab** to insert four spaces or indent selected lines. **Shift+Tab** removes one level. Press **Escape** followed by **Tab** to leave the editor with the keyboard.
 
-Use the same browser profile and address each time. Clearing site data removes saved drafts, progress and notes. Exported notes are for reading and cannot restore progress. Each browser profile has one learner. Changing the display name keeps the same progress.
+Guests should use the same browser profile and address each time. Clearing site data removes guest drafts, progress and notes. Exported notes are for reading and cannot restore progress. Changing the display name keeps the same progress.
 
 Python runs in a fresh browser worker with a 12-second limit. Use your own trusted code. Interactive terminal input and installing extra packages are outside the scope of these exercises.
 
 Run `npm test` to check lesson solutions, starter code and syntax error reporting.
+
+## Google accounts on Vercel
+
+PyPath uses the public Google Web client ID configured in server/api.cjs. Register `https://py-path-beige.vercel.app` as an authorized JavaScript origin in Google Auth Platform. Additional domains must be registered separately. The client ID is public. Never commit OAuth secrets or database credentials.
+
+Connect a dedicated Neon Postgres database to the Vercel production project and redeploy after adding the integration. The function in api/[route].js reads DATABASE_URL or POSTGRES_URL and creates the account, session and ranking tables on first use. The public /api/account endpoint returns browserOnly set to false when a database is configured. A successful /api/scores request verifies database connectivity. Without a database the function verifies Google sign-ins for browser-only profiles. These local profiles stay on the device and do not automatically transfer to a database later.
+
+### Configuring another Google client
+
+1. Select or create a project in [Google Auth Platform](https://console.cloud.google.com/auth/overview). Complete branding with the app name and contact emails. Choose External for a public audience. Add test users under Audience when testing.
+2. Under [Clients](https://console.cloud.google.com/auth/clients), choose Create client and Web application. Add `http://localhost:5317` and `http://localhost:5173` as separate authorized JavaScript origins. Add your exact HTTPS origin for production. Use the same host and port when opening PyPath. This popup flow needs no redirect URI.
+3. Create a file named `.env` beside package.json and set `GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com` using the actual web client ID. No client secret is needed. Restart with `npm start` or `npm run dev`. Open [localhost](http://localhost:5317/) for npm start and choose **Sign in** in the header.
+4. Configure the production audience in Google Auth Platform and serve PyPath and its API together over HTTPS. Local Node and Vite servers use scores.sqlite. Keep it private. Static hosting without functions supports guests only.
+
+The server verifies Google ID tokens and stores the Google subject identifier, a private notebook (including drafts, notes and progress), and seven-day sessions in SQLite. Sign out from the profile to return to the separate browser guest profile. The optional checkbox copies guest work only when creating an account. Existing accounts always load their saved notebook. Avoid editing in two tabs at once. If the notebook changes elsewhere, copy any unsynced edits before reloading. Signing in does not enroll you on the leaderboard.
 
 ## Guided projects
 
@@ -44,6 +59,6 @@ Run `npm run build` and serve the contents of `dist` over HTTP or HTTPS. The sit
 
 Run npm start with Node.js 24 or later for the shared leaderboard. Standalone static hosting supports personal XP and achievements only. The server listens on the local machine. Separate browser profiles can join the same server. Use the same site address and browser profile to keep your identity.
 
-Joining shares a display name and scores. The server keeps a cookie-linked identifier, name, completed lesson IDs and sync timestamps in scores.sqlite. Leaving hides your entry and retains history for rejoining. Leave before clearing cookies to avoid losing access to a visible entry. Notes and drafts remain local.
+Joining shares a display name and scores. The server keeps a guest or account identifier, name, completed lesson IDs and sync timestamps in scores.sqlite. Leaving hides your entry and retains history for rejoining. Guests should leave before clearing cookies to avoid losing access to a visible entry. Notes and drafts are never shown on the leaderboard.
 
 Each unique lesson earns 10 XP. Weekly rankings use new completions synced after joining, starting Monday at 00:00 UTC. A tied score shares a rank. The server validates lesson IDs and removes duplicates, but relies on browser-reported completions. The leaderboard is for informal practice.

@@ -8,6 +8,7 @@ import {
   Flame,
 } from 'lucide-react'
 import { NameDialog } from './Dialog'
+import Account from './Account'
 import { lessons } from '../data/curriculum'
 import { count, streak } from '../utils/progress'
 export const routes = {
@@ -17,7 +18,7 @@ export const routes = {
   notes: ['My Notes', NotebookPen],
   leaderboard: ['Leaderboard', Trophy],
 }
-export default function Header({ page, data, setData }) {
+export default function Header({ page, data, setData, session, sync }) {
   const [open, setOpen] = useState(false)
   const days = streak(data.days)
   return (
@@ -51,10 +52,15 @@ export default function Header({ page, data, setData }) {
           </span>
           <button
             id="profile"
+            className={session.account ? '' : 'guest'}
             title="Profile and progress"
             onClick={() => setOpen(true)}
           >
-            {data.name[0].toUpperCase()}
+            {session.account
+              ? data.name[0].toUpperCase()
+              : session.clientId
+                ? 'Sign in'
+                : 'Guest'}
           </button>
         </div>
       </div>
@@ -64,14 +70,15 @@ export default function Header({ page, data, setData }) {
           onClose={() => setOpen(false)}
           onSave={(name) => setData((prev) => ({ ...prev, name }))}
         >
+          <Account session={session} data={data} sync={sync} />
           <p>
             {count(data)} of {lessons.length} lessons complete · {days} day
             streak
           </p>
           <p>
             Complete a lesson or rerun a correct solution each day to keep your
-            streak. Your notes stay in this browser. If you join the
-            leaderboard, your name and scores are shared.
+            streak. If you join the leaderboard, your name and scores are
+            shared.
           </p>
         </NameDialog>
       )}

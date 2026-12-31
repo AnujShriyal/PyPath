@@ -5,12 +5,22 @@ import Learn from './pages/Learn'
 import Notes from './pages/Notes'
 import Leaderboard from './pages/Leaderboard'
 import Editor from './components/Editor'
-import { load, persist } from './utils/progress'
+import { load } from './utils/progress'
+import { useAccount, useSave } from './hooks/useAccount'
 import { useScores } from './hooks/useScores'
 import { lessons } from './data/curriculum'
 
 export default function App() {
-  const [data, setData] = useState(load)
+  const session = useAccount()
+  return session ? (
+    <Workspace session={session} />
+  ) : (
+    <main role="status">Loading PyPath…</main>
+  )
+}
+function Workspace({ session }) {
+  const [data, setData] = useState(() => session.account?.data ?? load())
+  const sync = useSave(data, session.account)
   const [hash, setHash] = useState(location.hash)
   const [, slug, num] = hash.split('/')
   const page = Object.hasOwn(routes, slug) ? slug : 'home'
@@ -18,15 +28,12 @@ export default function App() {
     page === 'learn' && lessons[Number(num) - 1]
       ? Number(num) - 1
       : data.current
-  const scores = useScores(data, page)
+  const scores = useScores(data, page, session.account?.id)
   useEffect(() => {
     const change = () => setHash(location.hash)
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
-  useEffect(() => {
-    persist(data)
-  }, [data])
   useEffect(() => {
     if (page === 'learn')
       setData((prev) => (prev.current === id ? prev : { ...prev, current: id }))
@@ -40,7 +47,20 @@ export default function App() {
   }, [page, id])
   return (
     <>
-      <Header key={page} page={page} data={data} setData={setData} />
+      <Header
+        key={page}
+        page={page}
+        data={data}
+        setData={setData}
+        session={session}
+        sync={sync}
+      />
+      {sync.error && (
+        <div className="syncError" role="alert">
+          {sync.error}
+          <button onClick={sync.retry}>Retry</button>
+        </div>
+      )}
       <main>
         {page === 'home' && <Home data={data} />}
         {page === 'learn' && (
@@ -51,7 +71,8 @@ export default function App() {
           <article className="single playground">
             <h1>Playground</h1>
             <p>
-              Try your own Python code. Your draft is saved in this browser.
+              Try your own Python code. Your draft is saved{' '}
+              {session.account ? 'to your account' : 'in this browser'}.
             </p>
             <Editor data={data} setData={setData} />
           </article>

@@ -694,3 +694,71 @@ input,
     font-size: 16px;
   }
 }
+#profile.guest {
+  width: auto;
+  padding: 0 15px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+#profile:hover {
+  background: #dfd4ff;
+}
+.account {
+  margin: 20px 0 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #f6f4ff;
+}
+.account p,
+header dialog p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.account label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  gap: 8px;
+  margin: 14px 0;
+}
+.account input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--purple);
+  flex: none;
+}
+.account button {
+  margin-top: 10px;
+  color: var(--purple);
+}
+.account [role='alert'] {
+  color: #962e34;
+}
+.syncError {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  background: #fff2d9;
+  padding: 10px;
+}
+@media (min-width: 731px) and (max-width: 1050px), (max-width: 380px) {
+  .user span {
+    display: none;
+  }
+}
+@media (min-width: 731px) and (max-width: 870px) {
+  nav svg {
+    display: none;
+  }
+}
+@media (max-width: 730px) {
+  nav {
+    gap: 0;
+  }
+}
+@media (max-width: 400px) {
+  dialog {
+    padding: 18px;
+  }
+}

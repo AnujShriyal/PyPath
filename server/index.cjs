@@ -1,7 +1,8 @@
 const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
-const scoreboard = require('./scores.cjs')()
+if (fs.existsSync('.env')) process.loadEnvFile()
+const api = require('./api.cjs')()
 const root = path.resolve(__dirname, '../dist')
 const types = {
   html: 'text/html',
@@ -15,7 +16,7 @@ const types = {
 http
   .createServer((req, res) => {
     const url = req.url.split('?')[0]
-    if (url === '/api/scores') return scoreboard(req, res)
+    if (url.startsWith('/api/')) return api(req, res)
     const file = url === '/' ? 'index.html' : url.slice(1)
     const target = path.join(root, file)
     if (
